@@ -15,7 +15,7 @@ Each run ends as **correct**, **cosmetic only**, **behaviour changed** (lint-cle
 
 Qwen 122B on a self-hosted vLLM server, 3 runs per case. Full tables: [`results/scorecard.md`](results/scorecard.md).
 
-| | v1 | v2 | v3 | v4 | v1 held-out | v4 held-out |
+| Result | v1 | v2 | v3 | v4 | v1 held-out | v4 held-out |
 |---|---|---|---|---|---|---|
 | Correct | 59/72 | 66/72 | 69/72 | **72/72** | 72/90 | 71/90 |
 | Behaviour changed | 1 | 0 | 3 | 0 | 1 | 1 |
