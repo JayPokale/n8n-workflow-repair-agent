@@ -2,7 +2,7 @@
 
 An agent that repairs broken n8n workflows, seven versions of it, and a benchmark that checks whether a repair really worked. Runs are traced with Sentry Agent Tracing (Sentry kept traces for 4,416 of the 5,205 runs; see Sentry setup): model calls, tool calls, tokens, conversations, and an Issue for every silent change.
 
-**▶ [Watch the 2½-minute video](https://youtu.be/T9GXI1synKE)** · **[Replay the runs](https://jaypokale.github.io/n8n-workflow-repair-agent/)** (and check a repair of your own, in your browser) · **[Read the DEV post](https://dev.to/jaypokale/72-of-72-on-my-tests-71-of-90-on-new-ones-tracing-an-n8n-repair-agent-with-sentry-2jhm)**
+**▶ [Watch the 2½-minute video](https://youtu.be/4Szg5XlkdAo)** · **[Replay the runs](https://jaypokale.github.io/n8n-workflow-repair-agent/)** (and check a repair of your own, in your browser) · **[Read the DEV post](https://dev.to/jaypokale/72-of-72-on-my-tests-71-of-90-on-new-ones-tracing-an-n8n-repair-agent-with-sentry-2jhm)**
 
 A repair is judged by two referees:
 
