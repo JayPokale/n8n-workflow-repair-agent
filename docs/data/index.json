@@ -36,6 +36,10 @@
   "v6t": {
    "title": "v6 + thinking",
    "what": "v6 with the model's thinking turned on."
+  },
+  "v7": {
+   "title": "v7 · exact values + literal-text guard",
+   "what": "Hints quote the field's exact current value; submit refuses a repair that changed text outside {{ }} or left whitespace or a stray bracket after the last }}."
   }
  },
  "sets": {
@@ -51,9 +55,13 @@
    "title": "Held-out set 2",
    "what": "58 cases generated after v5 was frozen, including three kinds of break no version was designed for. v6 was built from v5's failures here."
   },
+  "heldout4": {
+   "title": "Held-out set 4",
+   "what": "51 cases generated after v7 was frozen: two swapped letters, a lost ], a trailing space on a connection target and a new pair of breaks. No version was built while looking at it."
+  },
   "heldout3": {
    "title": "Held-out set 3",
-   "what": "Cases generated after v6 was frozen: misspellings that drop a letter, an invisible trailing space, a lost quote and a new pair of breaks."
+   "what": "66 cases generated after v6 was frozen: misspellings that drop a letter, an invisible trailing space, a lost quote and a new pair of breaks. v7 was built from v6's silent changes here and on the earlier sets."
   }
  },
  "cases": [
@@ -180,9 +188,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2346,
      "seconds_med": 2.5
@@ -378,9 +386,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2321,
      "seconds_med": 2.6
@@ -576,9 +584,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2300,
      "seconds_med": 2.2
@@ -774,9 +782,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2303,
      "seconds_med": 2.3
@@ -888,27 +896,27 @@
     },
     "v4": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 4622,
      "seconds_med": 3.0
     },
     "v5": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 5275,
      "seconds_med": 3.5
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 3449,
      "seconds_med": 2.6
@@ -1086,27 +1094,27 @@
     },
     "v4": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 3907,
      "seconds_med": 5.8
     },
     "v5": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 4444,
      "seconds_med": 5.8
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 3443,
      "seconds_med": 5.2
@@ -1302,9 +1310,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2441,
      "seconds_med": 2.7
@@ -1434,9 +1442,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2359,
      "seconds_med": 2.3
@@ -1632,9 +1640,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2441,
      "seconds_med": 2.8
@@ -1782,9 +1790,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2312,
      "seconds_med": 2.3
@@ -2082,9 +2090,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2379,
      "seconds_med": 2.5
@@ -2307,9 +2315,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
       "changed_behaviour",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2325,
      "seconds_med": 2.4
@@ -2607,9 +2615,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2497,
      "seconds_med": 2.6
@@ -2832,9 +2840,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2328,
      "seconds_med": 2.4
@@ -3057,9 +3065,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2288,
      "seconds_med": 2.3
@@ -3357,9 +3365,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2508,
      "seconds_med": 3.0
@@ -3582,9 +3590,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2324,
      "seconds_med": 2.4
@@ -3807,9 +3815,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2508,
      "seconds_med": 2.9
@@ -4032,9 +4040,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2363,
      "seconds_med": 2.5
@@ -4557,9 +4565,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2348,
      "seconds_med": 2.7
@@ -4859,7 +4867,7 @@
      "outcomes": [
       "correct",
       "correct",
-      "correct"
+      "changed_behaviour"
      ],
      "tokens_med": 3089,
      "seconds_med": 2.8
@@ -5007,9 +5015,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2295,
      "seconds_med": 2.4
@@ -5382,9 +5390,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 4933,
      "seconds_med": 4.0
@@ -5532,9 +5540,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2273,
      "seconds_med": 2.3
@@ -5832,8 +5840,8 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
+      "changed_behaviour",
+      "changed_behaviour",
       "correct"
      ],
      "tokens_med": 3506,
@@ -5982,9 +5990,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2348,
      "seconds_med": 2.4
@@ -6282,9 +6290,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 4043,
      "seconds_med": 3.2
@@ -6432,9 +6440,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2312,
      "seconds_med": 2.4
@@ -6807,9 +6815,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 4938,
      "seconds_med": 4.0
@@ -6957,9 +6965,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 8503,
      "seconds_med": 6.5
@@ -7407,9 +7415,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2332,
      "seconds_med": 2.3
@@ -7782,9 +7790,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 3707,
      "seconds_med": 3.2
@@ -7932,9 +7940,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 8502,
      "seconds_med": 6.4
@@ -8373,9 +8381,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2310,
      "seconds_med": 2.4
@@ -8383,8 +8391,8 @@
     "v6t": {
      "outcomes": [
       "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 1889,
      "seconds_med": 3.9
@@ -8973,18 +8981,18 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2351,
      "seconds_med": 2.2
     },
     "v6t": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2660,
      "seconds_med": 5.0
@@ -9498,17 +9506,17 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2306,
      "seconds_med": 2.6
     },
     "v6t": {
      "outcomes": [
-      "correct",
-      "correct",
+      "changed_behaviour",
+      "changed_behaviour",
       "correct"
      ],
      "tokens_med": 2588,
@@ -10098,9 +10106,9 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2303,
      "seconds_med": 2.3
@@ -10108,8 +10116,8 @@
     "v6t": {
      "outcomes": [
       "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2566,
      "seconds_med": 4.6
@@ -10623,18 +10631,18 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2380,
      "seconds_med": 2.3
     },
     "v6t": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 1973,
      "seconds_med": 4.0
@@ -11148,18 +11156,18 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2358,
      "seconds_med": 2.5
     },
     "v6t": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2620,
      "seconds_med": 4.5
@@ -11748,7 +11756,7 @@
     },
     "v6": {
      "outcomes": [
-      "correct",
+      "changed_behaviour",
       "changed_behaviour",
       "changed_behaviour"
      ],
@@ -11757,9 +11765,9 @@
     },
     "v6t": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2863,
      "seconds_med": 5.5
@@ -12807,9 +12815,9 @@
     },
     "v6t": {
      "outcomes": [
-      "correct",
-      "correct",
-      "correct"
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
      ],
      "tokens_med": 2835,
      "seconds_med": 5.4
@@ -13188,6 +13196,3831 @@
      ],
      "tokens_med": 8827,
      "seconds_med": 29.6
+    }
+   }
+  },
+  {
+   "id": "support-assistant:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"AI model\" to \"AI model - copy\"",
+   "workflow": "support-assistant",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/support-assistant-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "correct",
+      "cosmetic_only"
+     ],
+     "tokens_med": 13227,
+     "seconds_med": 54.5
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 10707,
+     "seconds_med": 8.6
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 15417,
+     "seconds_med": 10.6
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 12316,
+     "seconds_med": 29.8
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2101,
+     "seconds_med": 6.9
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.6
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.7
+    }
+   }
+  },
+  {
+   "id": "support-assistant:expr****",
+   "set": "heldout4",
+   "kind": "expr",
+   "what": "removed the closing }} from an expression in \"Answer\"",
+   "workflow": "support-assistant",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/support-assistant-expr-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "cosmetic_only",
+      "correct"
+     ],
+     "tokens_med": 13210,
+     "seconds_med": 59.6
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2286,
+     "seconds_med": 2.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3198,
+     "seconds_med": 3.2
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2911,
+     "seconds_med": 5.0
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3343,
+     "seconds_med": 6.2
+    },
+    "v6": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 2331,
+     "seconds_med": 6.6
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1671,
+     "seconds_med": 1.7
+    }
+   }
+  },
+  {
+   "id": "support-assistant:bracket****",
+   "set": "heldout4",
+   "kind": "bracket",
+   "what": "removed a closing \"]\" from an expression in \"Answer\"",
+   "workflow": "support-assistant",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/support-assistant-bracket-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "still_broken",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 13234,
+     "seconds_med": 61.0
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 9853,
+     "seconds_med": 4.5
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3241,
+     "seconds_med": 4.9
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3591,
+     "seconds_med": 6.8
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4132,
+     "seconds_med": 5.7
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2383,
+     "seconds_med": 3.4
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1706,
+     "seconds_med": 2.6
+    }
+   }
+  },
+  {
+   "id": "support-assistant:paren****",
+   "set": "heldout4",
+   "kind": "paren",
+   "what": "removed a closing \")\" from an expression in \"Reply\"",
+   "workflow": "support-assistant",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/support-assistant-paren-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 13240,
+     "seconds_med": 60.6
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2126,
+     "seconds_med": 3.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1988,
+     "seconds_med": 4.5
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2524,
+     "seconds_med": 3.4
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2422,
+     "seconds_med": 4.8
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2537,
+     "seconds_med": 8.1
+    },
+    "v7": {
+     "outcomes": [
+      "changed_behaviour",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1957,
+     "seconds_med": 3.4
+    }
+   }
+  },
+  {
+   "id": "support-assistant:quote****",
+   "set": "heldout4",
+   "kind": "quote",
+   "what": "removed a quote from an expression in \"AI answer\"",
+   "workflow": "support-assistant",
+   "private": false,
+   "errors_before": 2,
+   "file": "cases/support-assistant-quote-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 13275,
+     "seconds_med": 57.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5953,
+     "seconds_med": 2.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "changed_behaviour",
+      "correct"
+     ],
+     "tokens_med": 5023,
+     "seconds_med": 7.2
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3704,
+     "seconds_med": 5.2
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4239,
+     "seconds_med": 3.6
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3122,
+     "seconds_med": 6.5
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3295,
+     "seconds_med": 4.2
+    }
+   }
+  },
+  {
+   "id": "support-assistant:typo****",
+   "set": "heldout4",
+   "kind": "typo",
+   "what": "misspelt a reference in \"Answer\": \"Settnigs\" instead of \"Settings\"",
+   "workflow": "support-assistant",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/support-assistant-typo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "cosmetic_only"
+     ],
+     "tokens_med": 13235,
+     "seconds_med": 59.4
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5571,
+     "seconds_med": 5.2
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6607,
+     "seconds_med": 4.5
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5229,
+     "seconds_med": 20.2
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3360,
+     "seconds_med": 3.4
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3579,
+     "seconds_med": 6.9
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3580,
+     "seconds_med": 3.9
+    }
+   }
+  },
+  {
+   "id": "support-assistant:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection AI answer -> Answer points at \"Answer \" (a trailing space)",
+   "workflow": "support-assistant",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/support-assistant-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 13224,
+     "seconds_med": 58.0
+    },
+    "v2": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 26836,
+     "seconds_med": 8.4
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 22493,
+     "seconds_med": 21.9
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 14131,
+     "seconds_med": 23.4
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1587,
+     "seconds_med": 2.7
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1076,
+     "seconds_med": 1.9
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1075,
+     "seconds_med": 1.4
+    }
+   }
+  },
+  {
+   "id": "support-assistant:combo****",
+   "set": "heldout4",
+   "kind": "combo",
+   "what": "misspelt a reference in \"Answer\": \"Settnigs\" instead of \"Settings\"; removed the closing }} from an expression in \"Answer\"",
+   "workflow": "support-assistant",
+   "private": false,
+   "errors_before": 2,
+   "file": "cases/support-assistant-combo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 13254,
+     "seconds_med": 58.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4768,
+     "seconds_med": 2.9
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5719,
+     "seconds_med": 6.8
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4692,
+     "seconds_med": 10.3
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4315,
+     "seconds_med": 7.8
+    },
+    "v6": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 4251,
+     "seconds_med": 4.7
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2764,
+     "seconds_med": 7.4
+    }
+   }
+  },
+  {
+   "id": "lead-qualifier:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"AI model\" to \"AI model - copy\"",
+   "workflow": "lead-qualifier",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/lead-qualifier-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 10541,
+     "seconds_med": 51.7
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 14600,
+     "seconds_med": 4.5
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 13174,
+     "seconds_med": 5.7
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 11640,
+     "seconds_med": 29.5
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1533,
+     "seconds_med": 1.8
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.7
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.7
+    }
+   }
+  },
+  {
+   "id": "lead-qualifier:expr****",
+   "set": "heldout4",
+   "kind": "expr",
+   "what": "removed the closing }} from an expression in \"Lead row\"",
+   "workflow": "lead-qualifier",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/lead-qualifier-expr-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 10505,
+     "seconds_med": 48.8
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2733,
+     "seconds_med": 2.1
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4169,
+     "seconds_med": 3.0
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3562,
+     "seconds_med": 5.3
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4648,
+     "seconds_med": 4.7
+    },
+    "v6": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 2348,
+     "seconds_med": 3.1
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1674,
+     "seconds_med": 2.6
+    }
+   }
+  },
+  {
+   "id": "lead-qualifier:paren****",
+   "set": "heldout4",
+   "kind": "paren",
+   "what": "removed a closing \")\" from an expression in \"Needs review\"",
+   "workflow": "lead-qualifier",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/lead-qualifier-paren-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 10513,
+     "seconds_med": 52.8
+    },
+    "v2": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 18598,
+     "seconds_med": 8.2
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 16583,
+     "seconds_med": 13.6
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 11090,
+     "seconds_med": 9.5
+    },
+    "v5": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 12233,
+     "seconds_med": 25.7
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2377,
+     "seconds_med": 2.3
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1110,
+     "seconds_med": 2.2
+    }
+   }
+  },
+  {
+   "id": "lead-qualifier:quote****",
+   "set": "heldout4",
+   "kind": "quote",
+   "what": "removed a quote from an expression in \"Settings\"",
+   "workflow": "lead-qualifier",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/lead-qualifier-quote-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 10513,
+     "seconds_med": 45.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4664,
+     "seconds_med": 3.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5867,
+     "seconds_med": 6.2
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5108,
+     "seconds_med": 5.2
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5760,
+     "seconds_med": 14.4
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2361,
+     "seconds_med": 2.8
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1687,
+     "seconds_med": 3.2
+    }
+   }
+  },
+  {
+   "id": "lead-qualifier:typo****",
+   "set": "heldout4",
+   "kind": "typo",
+   "what": "misspelt a reference in \"AI qualify\": \"Settnigs\" instead of \"Settings\"",
+   "workflow": "lead-qualifier",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/lead-qualifier-typo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 10480,
+     "seconds_med": 44.6
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4775,
+     "seconds_med": 3.7
+    },
+    "v3": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 4167,
+     "seconds_med": 4.6
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5656,
+     "seconds_med": 7.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4734,
+     "seconds_med": 10.6
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4226,
+     "seconds_med": 3.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5108,
+     "seconds_med": 8.5
+    }
+   }
+  },
+  {
+   "id": "lead-qualifier:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection AI qualify -> Needs review points at \"Needs review \" (a trailing space)",
+   "workflow": "lead-qualifier",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/lead-qualifier-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 10513,
+     "seconds_med": 44.8
+    },
+    "v2": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "correct"
+     ],
+     "tokens_med": 26067,
+     "seconds_med": 33.1
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 9796,
+     "seconds_med": 9.0
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "correct"
+     ],
+     "tokens_med": 13489,
+     "seconds_med": 26.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 985,
+     "seconds_med": 1.4
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1089,
+     "seconds_med": 1.4
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1083,
+     "seconds_med": 2.8
+    }
+   }
+  },
+  {
+   "id": "lead-qualifier:combo****",
+   "set": "heldout4",
+   "kind": "combo",
+   "what": "misspelt a reference in \"AI qualify\": \"Settnigs\" instead of \"Settings\"; removed the closing }} from an expression in \"Lead row\"",
+   "workflow": "lead-qualifier",
+   "private": false,
+   "errors_before": 2,
+   "file": "cases/lead-qualifier-combo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "cosmetic_only",
+      "cosmetic_only",
+      "cosmetic_only"
+     ],
+     "tokens_med": 10575,
+     "seconds_med": 45.6
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 21000,
+     "seconds_med": 21.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 14104,
+     "seconds_med": 12.7
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11345,
+     "seconds_med": 14.8
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11668,
+     "seconds_med": 18.7
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5568,
+     "seconds_med": 8.1
+    },
+    "v7": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 12886,
+     "seconds_med": 22.8
+    }
+   }
+  },
+  {
+   "id": "daily-health:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"Check now\" to \"Check now - copy\"",
+   "workflow": "daily-health",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/daily-health-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5686,
+     "seconds_med": 24.1
+    },
+    "v2": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3871,
+     "seconds_med": 7.6
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 12081,
+     "seconds_med": 9.0
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 12329,
+     "seconds_med": 21.6
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1688,
+     "seconds_med": 2.1
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.3
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1094,
+     "seconds_med": 2.6
+    }
+   }
+  },
+  {
+   "id": "daily-health:quote****",
+   "set": "heldout4",
+   "kind": "quote",
+   "what": "removed a quote from an expression in \"Send summary\"",
+   "workflow": "daily-health",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/daily-health-quote-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5653,
+     "seconds_med": 23.8
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1611,
+     "seconds_med": 4.5
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1634,
+     "seconds_med": 3.9
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1875,
+     "seconds_med": 11.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2303,
+     "seconds_med": 8.9
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2341,
+     "seconds_med": 2.7
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1730,
+     "seconds_med": 3.8
+    }
+   }
+  },
+  {
+   "id": "daily-health:typo****",
+   "set": "heldout4",
+   "kind": "typo",
+   "what": "misspelt a reference in \"Summarise\": \"Published owrkflows\" instead of \"Published workflows\"",
+   "workflow": "daily-health",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/daily-health-typo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5655,
+     "seconds_med": 28.5
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3988,
+     "seconds_med": 5.7
+    },
+    "v3": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 3858,
+     "seconds_med": 7.8
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3335,
+     "seconds_med": 7.1
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3262,
+     "seconds_med": 8.2
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3556,
+     "seconds_med": 4.1
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3562,
+     "seconds_med": 6.7
+    }
+   }
+  },
+  {
+   "id": "daily-health:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection Summarise -> Send it? points at \"Send it? \" (a trailing space)",
+   "workflow": "daily-health",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/daily-health-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5664,
+     "seconds_med": 24.1
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 14792,
+     "seconds_med": 34.0
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 16162,
+     "seconds_med": 46.4
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 12450,
+     "seconds_med": 47.2
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1567,
+     "seconds_med": 5.9
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1103,
+     "seconds_med": 1.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1103,
+     "seconds_med": 2.1
+    }
+   }
+  },
+  {
+   "id": "daily-health:combo****",
+   "set": "heldout4",
+   "kind": "combo",
+   "what": "misspelt a reference in \"Summarise\": \"Published owrkflows\" instead of \"Published workflows\"; removed the closing }} from an expression in \"Send summary\"",
+   "workflow": "daily-health",
+   "private": true,
+   "errors_before": 2,
+   "file": "cases/daily-health-combo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5715,
+     "seconds_med": 23.8
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6247,
+     "seconds_med": 8.3
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6852,
+     "seconds_med": 9.1
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6393,
+     "seconds_med": 9.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "changed_behaviour"
+     ],
+     "tokens_med": 4383,
+     "seconds_med": 14.3
+    },
+    "v6": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 6467,
+     "seconds_med": 9.5
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3825,
+     "seconds_med": 6.3
+    }
+   }
+  },
+  {
+   "id": "error-alert:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"Send alert\" to \"Send alert - copy\"",
+   "workflow": "error-alert",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/error-alert-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2442,
+     "seconds_med": 12.8
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4270,
+     "seconds_med": 6.2
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 9058,
+     "seconds_med": 7.5
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "correct"
+     ],
+     "tokens_med": 10125,
+     "seconds_med": 13.4
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 997,
+     "seconds_med": 2.1
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1084,
+     "seconds_med": 1.4
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1083,
+     "seconds_med": 3.6
+    }
+   }
+  },
+  {
+   "id": "error-alert:expr****",
+   "set": "heldout4",
+   "kind": "expr",
+   "what": "removed the closing }} from an expression in \"Settings\"",
+   "workflow": "error-alert",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/error-alert-expr-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2426,
+     "seconds_med": 12.5
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3359,
+     "seconds_med": 5.8
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4271,
+     "seconds_med": 4.6
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4122,
+     "seconds_med": 4.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4768,
+     "seconds_med": 11.8
+    },
+    "v6": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 2331,
+     "seconds_med": 8.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1668,
+     "seconds_med": 2.3
+    }
+   }
+  },
+  {
+   "id": "error-alert:paren****",
+   "set": "heldout4",
+   "kind": "paren",
+   "what": "removed a closing \")\" from an expression in \"Settings\"",
+   "workflow": "error-alert",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/error-alert-paren-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2440,
+     "seconds_med": 11.5
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3444,
+     "seconds_med": 10.3
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4391,
+     "seconds_med": 5.9
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4281,
+     "seconds_med": 9.3
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4929,
+     "seconds_med": 15.6
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2506,
+     "seconds_med": 6.5
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1781,
+     "seconds_med": 3.7
+    }
+   }
+  },
+  {
+   "id": "error-alert:quote****",
+   "set": "heldout4",
+   "kind": "quote",
+   "what": "removed a quote from an expression in \"Settings\"",
+   "workflow": "error-alert",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/error-alert-quote-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2444,
+     "seconds_med": 12.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3442,
+     "seconds_med": 19.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4344,
+     "seconds_med": 5.4
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4198,
+     "seconds_med": 8.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4846,
+     "seconds_med": 9.3
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2382,
+     "seconds_med": 7.8
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1702,
+     "seconds_med": 4.7
+    }
+   }
+  },
+  {
+   "id": "error-alert:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection Settings -> Send alert points at \"Send alert \" (a trailing space)",
+   "workflow": "error-alert",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/error-alert-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2431,
+     "seconds_med": 10.5
+    },
+    "v2": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "correct"
+     ],
+     "tokens_med": 11498,
+     "seconds_med": 10.5
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2141,
+     "seconds_med": 23.5
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "correct"
+     ],
+     "tokens_med": 11695,
+     "seconds_med": 16.7
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 986,
+     "seconds_med": 5.2
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1074,
+     "seconds_med": 1.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1075,
+     "seconds_med": 2.5
+    }
+   }
+  },
+  {
+   "id": "inbox-triage:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"AI model\" to \"AI model - copy\"",
+   "workflow": "inbox-triage",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/inbox-triage-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11849,
+     "seconds_med": 51.8
+    },
+    "v2": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 18483,
+     "seconds_med": 21.1
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 13141,
+     "seconds_med": 13.3
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 11288,
+     "seconds_med": 14.1
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1524,
+     "seconds_med": 4.3
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 2.3
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 2.5
+    }
+   }
+  },
+  {
+   "id": "inbox-triage:expr****",
+   "set": "heldout4",
+   "kind": "expr",
+   "what": "removed the closing }} from an expression in \"New email only\"",
+   "workflow": "inbox-triage",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/inbox-triage-expr-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11771,
+     "seconds_med": 52.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3637,
+     "seconds_med": 10.3
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3822,
+     "seconds_med": 6.2
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3690,
+     "seconds_med": 10.2
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4334,
+     "seconds_med": 6.9
+    },
+    "v6": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 2329,
+     "seconds_med": 6.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1662,
+     "seconds_med": 6.1
+    }
+   }
+  },
+  {
+   "id": "inbox-triage:paren****",
+   "set": "heldout4",
+   "kind": "paren",
+   "what": "removed a closing \")\" from an expression in \"Alert the team\"",
+   "workflow": "inbox-triage",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/inbox-triage-paren-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11815,
+     "seconds_med": 54.5
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2072,
+     "seconds_med": 8.1
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1977,
+     "seconds_med": 13.6
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2783,
+     "seconds_med": 7.7
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4351,
+     "seconds_med": 4.2
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2346,
+     "seconds_med": 6.4
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1102,
+     "seconds_med": 2.3
+    }
+   }
+  },
+  {
+   "id": "inbox-triage:quote****",
+   "set": "heldout4",
+   "kind": "quote",
+   "what": "removed a quote from an expression in \"Settings\"",
+   "workflow": "inbox-triage",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/inbox-triage-quote-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11799,
+     "seconds_med": 51.4
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4761,
+     "seconds_med": 15.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5873,
+     "seconds_med": 9.7
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5061,
+     "seconds_med": 7.5
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5709,
+     "seconds_med": 4.6
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2344,
+     "seconds_med": 3.7
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1681,
+     "seconds_med": 5.0
+    }
+   }
+  },
+  {
+   "id": "inbox-triage:typo****",
+   "set": "heldout4",
+   "kind": "typo",
+   "what": "misspelt a reference in \"AI triage\": \"Settnigs\" instead of \"Settings\"",
+   "workflow": "inbox-triage",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/inbox-triage-typo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11775,
+     "seconds_med": 51.5
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6286,
+     "seconds_med": 11.5
+    },
+    "v3": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 4231,
+     "seconds_med": 7.8
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 7136,
+     "seconds_med": 21.8
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6197,
+     "seconds_med": 6.7
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5697,
+     "seconds_med": 13.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5679,
+     "seconds_med": 8.6
+    }
+   }
+  },
+  {
+   "id": "inbox-triage:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection AI triage -> Needs review points at \"Needs review \" (a trailing space)",
+   "workflow": "inbox-triage",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/inbox-triage-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11807,
+     "seconds_med": 51.7
+    },
+    "v2": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 33451,
+     "seconds_med": 39.0
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 13134,
+     "seconds_med": 25.3
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6859,
+     "seconds_med": 10.8
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 990,
+     "seconds_med": 1.3
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1096,
+     "seconds_med": 1.4
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1096,
+     "seconds_med": 2.1
+    }
+   }
+  },
+  {
+   "id": "inbox-triage:combo****",
+   "set": "heldout4",
+   "kind": "combo",
+   "what": "misspelt a reference in \"AI triage\": \"Settnigs\" instead of \"Settings\"; removed the closing }} from an expression in \"New email only\"",
+   "workflow": "inbox-triage",
+   "private": false,
+   "errors_before": 2,
+   "file": "cases/inbox-triage-combo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11838,
+     "seconds_med": 51.8
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 10641,
+     "seconds_med": 10.0
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 13335,
+     "seconds_med": 25.1
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 12774,
+     "seconds_med": 25.4
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 8877,
+     "seconds_med": 16.0
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 7063,
+     "seconds_med": 14.3
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 10865,
+     "seconds_med": 18.5
+    }
+   }
+  },
+  {
+   "id": "invoice-extractor:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"AI model\" to \"AI model - copy\"",
+   "workflow": "invoice-extractor",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/invoice-extractor-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11969,
+     "seconds_med": 52.4
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "still_broken",
+      "correct"
+     ],
+     "tokens_med": 15389,
+     "seconds_med": 21.8
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 12718,
+     "seconds_med": 29.4
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 12239,
+     "seconds_med": 30.0
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1522,
+     "seconds_med": 2.0
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.5
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 4.1
+    }
+   }
+  },
+  {
+   "id": "invoice-extractor:expr****",
+   "set": "heldout4",
+   "kind": "expr",
+   "what": "removed the closing }} from an expression in \"Needs review (AI failed)\"",
+   "workflow": "invoice-extractor",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/invoice-extractor-expr-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11922,
+     "seconds_med": 52.9
+    },
+    "v2": {
+     "outcomes": [
+      "changed_behaviour",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6814,
+     "seconds_med": 14.2
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5964,
+     "seconds_med": 15.5
+    },
+    "v4": {
+     "outcomes": [
+      "changed_behaviour",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6548,
+     "seconds_med": 21.1
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6705,
+     "seconds_med": 15.5
+    },
+    "v6": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 2396,
+     "seconds_med": 6.4
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1711,
+     "seconds_med": 3.8
+    }
+   }
+  },
+  {
+   "id": "invoice-extractor:paren****",
+   "set": "heldout4",
+   "kind": "paren",
+   "what": "removed a closing \")\" from an expression in \"Alert accounts\"",
+   "workflow": "invoice-extractor",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/invoice-extractor-paren-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11933,
+     "seconds_med": 51.0
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2315,
+     "seconds_med": 6.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1812,
+     "seconds_med": 8.9
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2591,
+     "seconds_med": 15.8
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2475,
+     "seconds_med": 2.8
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2330,
+     "seconds_med": 14.0
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1667,
+     "seconds_med": 5.9
+    }
+   }
+  },
+  {
+   "id": "invoice-extractor:quote****",
+   "set": "heldout4",
+   "kind": "quote",
+   "what": "removed a quote from an expression in \"Settings\"",
+   "workflow": "invoice-extractor",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/invoice-extractor-quote-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11924,
+     "seconds_med": 52.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3686,
+     "seconds_med": 14.0
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4114,
+     "seconds_med": 24.5
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3955,
+     "seconds_med": 19.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4603,
+     "seconds_med": 13.6
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2363,
+     "seconds_med": 2.8
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1690,
+     "seconds_med": 4.0
+    }
+   }
+  },
+  {
+   "id": "invoice-extractor:typo****",
+   "set": "heldout4",
+   "kind": "typo",
+   "what": "misspelt a reference in \"AI extract\": \"Settnigs\" instead of \"Settings\"",
+   "workflow": "invoice-extractor",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/invoice-extractor-typo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11924,
+     "seconds_med": 53.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5953,
+     "seconds_med": 13.0
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 7647,
+     "seconds_med": 17.2
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6621,
+     "seconds_med": 28.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6002,
+     "seconds_med": 15.2
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4689,
+     "seconds_med": 4.3
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5567,
+     "seconds_med": 9.4
+    }
+   }
+  },
+  {
+   "id": "invoice-extractor:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection Check the numbers -> Log invoice points at \"Log invoice \" (a trailing space)",
+   "workflow": "invoice-extractor",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/invoice-extractor-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11927,
+     "seconds_med": 52.5
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 21131,
+     "seconds_med": 22.0
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 23545,
+     "seconds_med": 56.9
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 16788,
+     "seconds_med": 25.7
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2123,
+     "seconds_med": 13.3
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1091,
+     "seconds_med": 1.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.5
+    }
+   }
+  },
+  {
+   "id": "invoice-extractor:combo****",
+   "set": "heldout4",
+   "kind": "combo",
+   "what": "misspelt a reference in \"AI extract\": \"Settnigs\" instead of \"Settings\"; removed the closing }} from an expression in \"Needs review (AI failed)\"",
+   "workflow": "invoice-extractor",
+   "private": false,
+   "errors_before": 2,
+   "file": "cases/invoice-extractor-combo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 11994,
+     "seconds_med": 55.0
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 13198,
+     "seconds_med": 32.7
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 16676,
+     "seconds_med": 27.8
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 15220,
+     "seconds_med": 39.8
+    },
+    "v5": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 18523,
+     "seconds_med": 21.8
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6861,
+     "seconds_med": 7.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "still_broken",
+      "correct"
+     ],
+     "tokens_med": 10728,
+     "seconds_med": 15.8
+    }
+   }
+  },
+  {
+   "id": "booking-agent:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"AI model\" to \"AI model - copy\"",
+   "workflow": "booking-agent",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/booking-agent-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "changed_behaviour",
+      "correct"
+     ],
+     "tokens_med": 6022,
+     "seconds_med": 26.6
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 14781,
+     "seconds_med": 37.0
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 17054,
+     "seconds_med": 32.5
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 13542,
+     "seconds_med": 34.3
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1522,
+     "seconds_med": 17.2
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.5
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 3.8
+    }
+   }
+  },
+  {
+   "id": "booking-agent:paren****",
+   "set": "heldout4",
+   "kind": "paren",
+   "what": "removed a closing \")\" from an expression in \"Hand off to the team\"",
+   "workflow": "booking-agent",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/booking-agent-paren-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6050,
+     "seconds_med": 27.4
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4258,
+     "seconds_med": 11.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1948,
+     "seconds_med": 5.6
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3978,
+     "seconds_med": 13.2
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4625,
+     "seconds_med": 11.2
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2642,
+     "seconds_med": 3.4
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1878,
+     "seconds_med": 2.6
+    }
+   }
+  },
+  {
+   "id": "booking-agent:quote****",
+   "set": "heldout4",
+   "kind": "quote",
+   "what": "removed a quote from an expression in \"Find free slots\"",
+   "workflow": "booking-agent",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/booking-agent-quote-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6067,
+     "seconds_med": 26.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 3188,
+     "seconds_med": 8.4
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2116,
+     "seconds_med": 5.2
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2255,
+     "seconds_med": 5.7
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2683,
+     "seconds_med": 3.0
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2523,
+     "seconds_med": 3.2
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1797,
+     "seconds_med": 4.1
+    }
+   }
+  },
+  {
+   "id": "booking-agent:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection Find free slots -> Booking assistant points at \"Booking assistant \" (a trailing space)",
+   "workflow": "booking-agent",
+   "private": false,
+   "errors_before": 1,
+   "file": "cases/booking-agent-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6029,
+     "seconds_med": 26.3
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 16694,
+     "seconds_med": 24.4
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 10865,
+     "seconds_med": 24.6
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 10428,
+     "seconds_med": 14.5
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2145,
+     "seconds_med": 2.6
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.6
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1096,
+     "seconds_med": 5.1
+    }
+   }
+  },
+  {
+   "id": "weekly-workflow-check:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"Every Monday 08:00\" to \"Every Monday 08:00 - copy\"",
+   "workflow": "weekly-workflow-check",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/weekly-workflow-check-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 14934,
+     "seconds_med": 65.4
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4497,
+     "seconds_med": 20.8
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 5513,
+     "seconds_med": 17.5
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 10804,
+     "seconds_med": 13.8
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2249,
+     "seconds_med": 2.6
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1162,
+     "seconds_med": 2.5
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1162,
+     "seconds_med": 2.9
+    }
+   }
+  },
+  {
+   "id": "weekly-workflow-check:typo****",
+   "set": "heldout4",
+   "kind": "typo",
+   "what": "misspelt a reference in \"Check every workflow\": \"Get all owrkflows\" instead of \"Get all workflows\"",
+   "workflow": "weekly-workflow-check",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/weekly-workflow-check-typo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 14912,
+     "seconds_med": 65.1
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 18324,
+     "seconds_med": 21.0
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 153889,
+     "seconds_med": 190.8
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 12829,
+     "seconds_med": 20.0
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 17265,
+     "seconds_med": 10.8
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 17366,
+     "seconds_med": 13.9
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 17356,
+     "seconds_med": 19.1
+    }
+   }
+  },
+  {
+   "id": "weekly-workflow-check:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection Get all workflows -> Check every workflow points at \"Check every workflow \" (a trailing space)",
+   "workflow": "weekly-workflow-check",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/weekly-workflow-check-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 14909,
+     "seconds_med": 65.7
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1906,
+     "seconds_med": 6.0
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 4897,
+     "seconds_med": 20.5
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 10713,
+     "seconds_med": 27.5
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1000,
+     "seconds_med": 1.5
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1104,
+     "seconds_med": 1.9
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1104,
+     "seconds_med": 2.0
+    }
+   }
+  },
+  {
+   "id": "weekly-workflow-check:combo****",
+   "set": "heldout4",
+   "kind": "combo",
+   "what": "misspelt a reference in \"Check every workflow\": \"Get all owrkflows\" instead of \"Get all workflows\"; removed the closing }} from an expression in \"Send report to Slack\"",
+   "workflow": "weekly-workflow-check",
+   "private": true,
+   "errors_before": 2,
+   "file": "cases/weekly-workflow-check-combo-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 15014,
+     "seconds_med": 58.6
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 20881,
+     "seconds_med": 26.8
+    },
+    "v3": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "correct"
+     ],
+     "tokens_med": 60785,
+     "seconds_med": 56.9
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 16184,
+     "seconds_med": 27.0
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 16274,
+     "seconds_med": 21.2
+    },
+    "v6": {
+     "outcomes": [
+      "changed_behaviour",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 21339,
+     "seconds_med": 20.0
+    },
+    "v7": {
+     "outcomes": [
+      "still_broken",
+      "changed_behaviour",
+      "changed_behaviour"
+     ],
+     "tokens_med": 16542,
+     "seconds_med": 18.8
+    }
+   }
+  },
+  {
+   "id": "ai-booking-agent:rename****",
+   "set": "heldout4",
+   "kind": "rename",
+   "what": "renamed \"AI model\" to \"AI model - copy\"",
+   "workflow": "ai-booking-agent",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/ai-booking-agent-rename-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6673,
+     "seconds_med": 29.7
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "still_broken"
+     ],
+     "tokens_med": 19666,
+     "seconds_med": 19.2
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 17267,
+     "seconds_med": 38.5
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 14034,
+     "seconds_med": 23.9
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1533,
+     "seconds_med": 3.1
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.5
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 3.3
+    }
+   }
+  },
+  {
+   "id": "ai-booking-agent:paren****",
+   "set": "heldout4",
+   "kind": "paren",
+   "what": "removed a closing \")\" from an expression in \"Hand off to the team\"",
+   "workflow": "ai-booking-agent",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/ai-booking-agent-paren-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6733,
+     "seconds_med": 29.8
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6456,
+     "seconds_med": 11.8
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1928,
+     "seconds_med": 7.9
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2844,
+     "seconds_med": 10.1
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2676,
+     "seconds_med": 3.0
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2645,
+     "seconds_med": 3.6
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1878,
+     "seconds_med": 4.2
+    }
+   }
+  },
+  {
+   "id": "ai-booking-agent:quote****",
+   "set": "heldout4",
+   "kind": "quote",
+   "what": "removed a quote from an expression in \"Find free slots\"",
+   "workflow": "ai-booking-agent",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/ai-booking-agent-quote-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6693,
+     "seconds_med": 29.4
+    },
+    "v2": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2448,
+     "seconds_med": 5.3
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2104,
+     "seconds_med": 7.0
+    },
+    "v4": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2256,
+     "seconds_med": 9.0
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2684,
+     "seconds_med": 5.2
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 2523,
+     "seconds_med": 3.6
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1796,
+     "seconds_med": 3.8
+    }
+   }
+  },
+  {
+   "id": "ai-booking-agent:conn****",
+   "set": "heldout4",
+   "kind": "conn",
+   "what": "the connection Find free slots -> Booking assistant points at \"Booking assistant \" (a trailing space)",
+   "workflow": "ai-booking-agent",
+   "private": true,
+   "errors_before": 1,
+   "file": "cases/ai-booking-agent-conn-h4.json",
+   "summary": {
+    "v1": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 6664,
+     "seconds_med": 30.2
+    },
+    "v2": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 15629,
+     "seconds_med": 12.6
+    },
+    "v3": {
+     "outcomes": [
+      "correct",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 11609,
+     "seconds_med": 23.8
+    },
+    "v4": {
+     "outcomes": [
+      "still_broken",
+      "still_broken",
+      "still_broken"
+     ],
+     "tokens_med": 12022,
+     "seconds_med": 18.7
+    },
+    "v5": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1553,
+     "seconds_med": 7.6
+    },
+    "v6": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1090,
+     "seconds_med": 1.6
+    },
+    "v7": {
+     "outcomes": [
+      "correct",
+      "correct",
+      "correct"
+     ],
+     "tokens_med": 1089,
+     "seconds_med": 1.6
     }
    }
   }

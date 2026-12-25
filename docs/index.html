@@ -59,7 +59,8 @@
           <p class="tagline">The diff says it still does what the original did.</p>
           <p class="muted">Each broken workflow was made from a working one, so the right answer is known. Nodes are
             matched by id, so renaming a node back and updating every reference both count. Whitespace inside
-            expressions and node positions don't count.</p>
+            expression code and node positions don't count; text outside <code>{{ }}</code> does, because n8n keeps
+            it.</p>
         </div>
       </div>
       <ul class="outcome-defs" aria-label="Outcomes">
@@ -148,13 +149,19 @@
             they point at, not by its name.</li>
           <li>A node whose id changed, but whose name and type match, counts as the same node. That is reported as
             <em>cosmetic only</em>.</li>
-          <li>Whitespace inside expressions and node positions are ignored.</li>
+          <li>Whitespace in expression code (inside <code>{{ }}</code>, outside quotes) and node positions are
+            ignored. Text outside <code>{{ }}</code> is compared exactly: n8n keeps it, so a space left after the
+            closing <code>}}</code> turns a value into text with a space on the end.</li>
           <li>Rewrites that only change escapes inside an expression (for example an emoji written as
             <code>🔥</code> inside a JavaScript string), and edits to sticky notes, count as
             <em>cosmetic only</em>.</li>
           <li>Any other difference counts as a behaviour change, even reformatting code. Those cases were checked by
             hand.</li>
         </ul>
+        <p><strong>A bug in this referee, fixed on 25 December.</strong> Until then the diff ignored all whitespace in
+          an expression, including the text outside <code>{{ }}</code>. A fact-check of the write-up found that this
+          hid a real change: a repair that leaves a space after the closing <code>}}</code>. Every number on this site
+          uses the corrected diff. The recorded repairs are unchanged; only their verdicts were judged again.</p>
       </div>
 
       <div class="prose">

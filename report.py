@@ -4,6 +4,7 @@ Recording 1 (24 Dec): out/final.jsonl (v1-v4, tuned) + out/heldout.jsonl (v1, v4
 Recording 2 (25 Dec): out/rec2.jsonl (v1-v5 on tuned, held-out 1, held-out 2) + out/rec2-think.jsonl (v4t, v5t)
                       + out/rec2-v6.jsonl (v6 on its development sets, if present).
 Recording 3 (25 Dec): out/rec3.jsonl (v1-v6 and v6t on held-out set 3).
+Recording 4 (25 Dec): out/rec4.jsonl (v1-v7 on held-out set 4; v7 was frozen before the set was written).
 Every run is judged again with the current referee.
 """
 import json
@@ -40,6 +41,22 @@ def load(*names):
     return rows
 
 
+def rstrip_exprs(obj):
+    """Drop whitespace after the last }} of every expression: the slip behind most silent changes in v4-v6."""
+    if isinstance(obj, dict):
+        return {k: rstrip_exprs(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [rstrip_exprs(v) for v in obj]
+    if isinstance(obj, str) and obj.startswith("=") and obj.rstrip().endswith("}}"):
+        return obj.rstrip()
+    return obj
+
+
+def space_only(r):
+    """A silent change that is nothing but whitespace left after the closing }} of an expression."""
+    return r["outcome"] == "changed_behaviour" and judge(ORIG[r["case"]], rstrip_exprs(r["fixed"]))[0] in ("correct", "cosmetic_only")
+
+
 def cost(r):
     return r["tokens_in"] / 1e6 * PRICE_IN + r["tokens_out"] / 1e6 * PRICE_OUT
 
@@ -49,10 +66,11 @@ def card(rs):
     if not n:
         return None
     o = Counter(r["outcome"] for r in rs)
-    med = lambda k: statistics.median(r[k] for r in rs)
+    med = lambda k: round(statistics.median(r[k] for r in rs), 2)
     return {
         "runs": n, "correct": o["correct"], "cosmetic_only": o["cosmetic_only"],
         "changed_behaviour": o["changed_behaviour"], "still_broken": o["still_broken"],
+        "changed_only_space_after_braces": sum(space_only(r) for r in rs),
         "lint_clean": n - o["still_broken"],
         "median_tokens_in": med("tokens_in"), "median_tokens_out": med("tokens_out"),
         "total_tokens": sum(r["tokens_in"] + r["tokens_out"] for r in rs),
@@ -102,16 +120,18 @@ def main():
     think = load("rec2-think.jsonl")
     v6dev = load("rec2-v6.jsonl")
     rec3 = load("rec3.jsonl")
-    allrows = rec1 + rec2 + think + v6dev + rec3
+    rec4 = load("rec4.jsonl")
+    allrows = rec1 + rec2 + think + v6dev + rec3 + rec4
     rep = {
         "price_per_million": {"input": PRICE_IN, "output": PRICE_OUT},
         "runs": {"recording1": len(rec1), "recording2": len(rec2) + len(think) + len(v6dev), "recording3": len(rec3),
-                 "total": len(allrows)},
+                 "recording4": len(rec4), "total": len(allrows)},
         "tokens_total": sum(r["tokens_in"] + r["tokens_out"] for r in allrows),
         "recording1": table(rec1),
         "recording2": table(rec2 + v6dev),
         "thinking": table(think),
         "recording3": table(rec3),
+        "recording4": table(rec4),
         "reproducibility_rec1_vs_rec2": agreement(rec1, [r for r in rec2 if r["version"] in ("v1", "v2", "v3", "v4")
                                                          and r["set"] in ("tuned", "heldout")]),
     }

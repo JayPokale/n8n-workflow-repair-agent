@@ -3,7 +3,8 @@
 // The linter (lib/lint.mjs) says whether a workflow is valid. This compares a repaired workflow with
 // the original it was broken from and says whether it still does the same thing. Node names are
 // mapped through node ids, so renaming a node back and updating every reference to the new name both
-// count as correct. Whitespace inside expressions and node positions are ignored.
+// count as correct. Whitespace in expression code and node positions are ignored; text outside {{ }} is
+// literal in n8n, so it is compared exactly.
 //
 // judge(original, fixed) gives the same outcome and the same change strings as judge() in
 // referee.py; tools/parity.mjs checks that on recorded runs. To get identical strings this file
@@ -41,9 +42,8 @@ const WS = String.raw`[\t\n\v\f\r\x1c-\x20\x85\xa0  -     　]`;
 // JavaScript's own \s and ".", which differ on a few rare characters; see the limits above.)
 export const NODE_REF = new RegExp(
   String.raw`\$(?:\(${WS}*|items\(${WS}*|node\[${WS}*)(['"])((?:\\[^\n]|(?!\1)[^\\])*)\1`, "g");
-const WS_RUN = new RegExp(`${WS}+`, "g");
 const JS_ESCAPE = /(?:\\u[0-9a-fA-F]{4})+/g;
-// These three are global regexes: only use them with replace(), never test() or exec().
+// These two are global regexes: only use them with replace(), never test() or exec().
 
 const isDict = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const pyType = (v) => (v === null || v === undefined ? "NoneType" : Array.isArray(v) ? "list"
@@ -220,6 +220,63 @@ export function jsUnescape(s) {
 
 /** Replace node names inside expression references with stable ids. loose: also decode JavaScript
  * escapes inside expressions, which evaluate to the same text at run time. */
+const PAIRS = { "(": ")", "[": "]", "{": "}" };
+const IS_WS = new RegExp(`^${WS}$`);
+
+/** Split an n8n expression ("=...") into literal text and the code inside each {{ }}, the way n8n reads it:
+ * a {{ ends at the first }} outside quotes and brackets. Returns [[isCode, text], ...], or null when a {{ is
+ * never closed. Same as expr_segments() in referee.py. */
+export function exprSegments(s) {
+  const out = [];
+  let i = 1, lit = 1;
+  const n = s.length;
+  while (i < n) {
+    if (!s.startsWith("{{", i)) { i += 1; continue; }
+    let j = i + 2, quote = null;
+    const stack = [];
+    while (j < n) {
+      const c = s[j];
+      if (quote) {
+        if (c === "\\") { j += 2; continue; }
+        if (c === quote) quote = null;
+      } else if (c === "'" || c === '"' || c === "`") {
+        quote = c;
+      } else if (stack.length === 0 && s.startsWith("}}", j)) {
+        break;
+      } else if (c in PAIRS) {
+        stack.push(c);
+      } else if ((c === ")" || c === "]" || c === "}") && stack.length) {
+        stack.pop();
+      }
+      j += 1;
+    }
+    if (j >= n) return null;
+    out.push([false, s.slice(lit, i)], [true, s.slice(i + 2, j)]);
+    i = lit = j + 2;
+  }
+  out.push([false, s.slice(lit)]);
+  return out;
+}
+
+/** Drop whitespace in expression code, except inside string literals. Same as strip_code_space(). */
+export function stripCodeSpace(code) {
+  let out = "", quote = null;
+  for (let i = 0; i < code.length; i += 1) {
+    const c = code[i];
+    if (quote) {
+      out += c;
+      if (c === "\\" && i + 1 < code.length) { out += code[i + 1]; i += 1; }
+      else if (c === quote) quote = null;
+    } else if (c === "'" || c === '"' || c === "`") {
+      quote = c;
+      out += c;
+    } else if (!IS_WS.test(c)) {
+      out += c;
+    }
+  }
+  return out;
+}
+
 export function canonStrings(obj, names, loose = false) {
   if (isDict(obj)) return Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, canonStrings(v, names, loose)]));
   if (Array.isArray(obj)) return obj.map((v) => canonStrings(v, names, loose));
@@ -230,7 +287,12 @@ export function canonStrings(obj, names, loose = false) {
       // Python's str.replace swaps every occurrence of the name inside the match, not just the first.
       return whole.replaceAll(name, () => replacement);
     });
-    if (s.startsWith("=")) s = (loose ? jsUnescape(s) : s).replace(WS_RUN, "");
+    if (s.startsWith("=")) {
+      const segs = exprSegments(s);
+      if (segs !== null) {
+        s = "=" + segs.map(([code, t]) => (code ? "{{" + stripCodeSpace(loose ? jsUnescape(t) : t) + "}}" : t)).join("");
+      }
+    }
     return s;
   }
   return obj;

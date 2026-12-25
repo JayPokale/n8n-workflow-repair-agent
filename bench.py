@@ -21,7 +21,7 @@ p.add_argument("--runs", type=int, default=3)
 p.add_argument("--only", default="")
 p.add_argument("--workers", type=int, default=6)
 p.add_argument("--heldout", action="store_true")
-p.add_argument("--sets", default="", help="comma list of tuned,heldout,heldout2,heldout3 (overrides --heldout)")
+p.add_argument("--sets", default="", help="comma list of tuned,heldout,heldout2,heldout3,heldout4 (overrides --heldout)")
 p.add_argument("--fill", action="store_true", help="only runs missing from out/<label>.jsonl (after connection errors)")
 a = p.parse_args()
 sentry_sdk.init(dsn=os.environ["SENTRY_DSN"], traces_sample_rate=1.0, environment=a.label,
@@ -43,7 +43,7 @@ print(f"{len(jobs)} runs", flush=True)
 # Warm up: the server compiles each JSON schema on first use, which once stalled ten first calls for ~200 s.
 with sentry_sdk.start_span(name="warmup", attributes={"sentry.op": "warmup"}):
     for v in sorted({x.rstrip("t") for x in a.versions.split(",")}):
-        schema = {"v1": agent.V1_SCHEMA, "v2": agent.V2_SCHEMA, "v3": agent.V3_SCHEMA, "v4": agent.V4_SCHEMA, "v5": agent.V5_SCHEMA, "v6": agent.V5_SCHEMA}[v]
+        schema = {"v1": agent.V1_SCHEMA, "v2": agent.V2_SCHEMA, "v3": agent.V3_SCHEMA, "v4": agent.V4_SCHEMA, "v5": agent.V5_SCHEMA, "v6": agent.V5_SCHEMA, "v7": agent.V5_SCHEMA}[v]
         agent.client.chat.completions.create(
             model=agent.MODEL, messages=[{"role": "user", "content": "Reply with any valid JSON object."}], max_tokens=40,
             response_format={"type": "json_schema", "json_schema": {"name": "reply", "schema": schema}}, extra_body=agent.NO_THINK)

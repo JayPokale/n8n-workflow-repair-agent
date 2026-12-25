@@ -23,5 +23,10 @@
   "title": "Small tools: gave up with an error left",
   "file": "examples/v2-booking-agent-expr.json",
   "expected": "still_broken"
+ },
+ {
+  "title": "Errors that name the fix: a space left after }}",
+  "file": "examples/v6-lead-qualifier-expr.json",
+  "expected": "changed_behaviour"
  }
 ]

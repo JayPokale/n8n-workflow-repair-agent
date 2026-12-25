@@ -38,12 +38,14 @@ VERSIONS = {
     "v5t": {"title": "v5 + thinking", "what": "v5 with the model's thinking turned on."},
     "v6": {"title": "v6 · errors that name the fix", "what": "Each lint error carries the exact fix (rename back, retarget a connection, the field path); never returns a repair its own submit refused."},
     "v6t": {"title": "v6 + thinking", "what": "v6 with the model's thinking turned on."},
+    "v7": {"title": "v7 · exact values + literal-text guard", "what": "Hints quote the field's exact current value; submit refuses a repair that changed text outside {{ }} or left whitespace or a stray bracket after the last }}."},
 }
 SETS = {
     "tuned": {"title": "Tuned set", "what": "24 broken workflows. Every change from v2 to v4 was made while looking at these."},
     "heldout": {"title": "Held-out set 1", "what": "30 cases v1–v4 never saw, including a new kind of break (a connection to a misspelt node). v5 was built from v4's failures here."},
     "heldout2": {"title": "Held-out set 2", "what": "58 cases generated after v5 was frozen, including three kinds of break no version was designed for. v6 was built from v5's failures here."},
-    "heldout3": {"title": "Held-out set 3", "what": "Cases generated after v6 was frozen: misspellings that drop a letter, an invisible trailing space, a lost quote and a new pair of breaks."},
+    "heldout4": {"title": "Held-out set 4", "what": "51 cases generated after v7 was frozen: two swapped letters, a lost ], a trailing space on a connection target and a new pair of breaks. No version was built while looking at it."},
+    "heldout3": {"title": "Held-out set 3", "what": "66 cases generated after v6 was frozen: misspellings that drop a letter, an invisible trailing space, a lost quote and a new pair of breaks. v7 was built from v6's silent changes here and on the earlier sets."},
 }
 # Tool arguments shown for private workflows: node names, field paths and flags. Everything else (submit summaries,
 # raw invalid replies, old/new/value text, rename_source's old/new) becomes "[N characters hidden]".
@@ -53,16 +55,20 @@ SHOW_ARGS = {"name", "node", "path", "new_name", "update_references", "from", "o
 # shorter snippet up to what follows it in a tool result; else the next 40 characters (hides a little too much).
 SNIPPET = re.compile(r'(Expression with (?:no closing \}\}|an unclosed quote|an unclosed "[(\[{]"|an unexpected "[)\]}]"): )'
                      r'(?:.{40}…|.{0,40}?(?=\n- |\n    suggested fix:|\nDo something different\.|\Z)|.{0,40})', re.S)
+# v7's hints quote a field's exact value, and its submit can quote the end of an expression.
+V7_TEXT = re.compile(r'(its exact current value is |a closing bracket was left outside \{\{ \}\}: )"(?:[^"\\]|\\.)*"')
 W = 25  # pieces of private text this long must not reach the site
 
 
 def slug(case_id):
-    tag = "-h3" if case_id.endswith("***") else "-h2" if case_id.endswith("**") else "-h1" if case_id.endswith("*") else ""
+    tag = "-h4" if case_id.endswith("****") else "-h3" if case_id.endswith("***") else "-h2" if case_id.endswith("**") else "-h1" if case_id.endswith("*") else ""
     return re.sub(r"[^a-z0-9]+", "-", case_id.lower()).strip("-") + tag
 
 
 def hide_snippets(text):
-    return SNIPPET.sub(r"\1[expression hidden]", text) if isinstance(text, str) else text
+    if not isinstance(text, str):
+        return text
+    return V7_TEXT.sub(r"\1[text hidden]", SNIPPET.sub(r"\1[expression hidden]", text))
 
 
 def hidden(v):

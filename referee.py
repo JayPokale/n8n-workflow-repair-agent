@@ -21,9 +21,68 @@ def js_unescape(s):
                          .decode("utf-16"), s)
 
 
+PAIRS = {"(": ")", "[": "]", "{": "}"}
+
+
+def expr_segments(s):
+    """Split an n8n expression ("=...") into literal text and the code inside each {{ }}, the way n8n reads it:
+    a {{ ends at the first }} outside quotes and brackets. Returns [(is_code, text), ...], or None when a {{ is
+    never closed."""
+    out, i, n, lit = [], 1, len(s), 1
+    while i < n:
+        if not s.startswith("{{", i):
+            i += 1
+            continue
+        j, quote, stack = i + 2, None, []
+        while j < n:
+            c = s[j]
+            if quote:
+                if c == "\\":
+                    j += 2
+                    continue
+                if c == quote:
+                    quote = None
+            elif c in "'\"`":
+                quote = c
+            elif not stack and s.startswith("}}", j):
+                break
+            elif c in PAIRS:
+                stack.append(c)
+            elif c in ")]}" and stack:
+                stack.pop()
+            j += 1
+        if j >= n:
+            return None
+        out += [(False, s[lit:i]), (True, s[i + 2:j])]
+        i = lit = j + 2
+    return out + [(False, s[lit:])]
+
+
+def strip_code_space(code):
+    """Drop whitespace in expression code, except inside string literals (where it is part of the value)."""
+    out, quote, i = [], None, 0
+    while i < len(code):
+        c = code[i]
+        if quote:
+            out.append(c)
+            if c == "\\" and i + 1 < len(code):
+                out.append(code[i + 1])
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c in "'\"`":
+            quote = c
+            out.append(c)
+        elif not c.isspace():
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def canon_strings(obj, names, loose=False):
-    """Replace node names inside expression references with stable ids. loose: also decode JavaScript
-    escapes inside expressions, which evaluate to the same text at run time."""
+    """Replace node names inside expression references with stable ids, and ignore whitespace in expression
+    code. Text outside {{ }} is literal in n8n, so it is compared exactly. loose: also decode JavaScript escapes
+    inside expression code, which evaluate to the same text at run time."""
     if isinstance(obj, dict):
         return {k: canon_strings(v, names, loose) for k, v in obj.items()}
     if isinstance(obj, list):
@@ -31,7 +90,10 @@ def canon_strings(obj, names, loose=False):
     if isinstance(obj, str):
         s = NODE_REF.sub(lambda m: m.group(0).replace(m.group(2), "#" + names.get(m.group(2), "?" + m.group(2))), obj)
         if s.startswith("="):
-            s = re.sub(r"\s+", "", js_unescape(s) if loose else s)
+            segs = expr_segments(s)
+            if segs is not None:
+                s = "=" + "".join("{{" + strip_code_space(js_unescape(t) if loose else t) + "}}" if code else t
+                                  for code, t in segs)
         return s
     return obj
 

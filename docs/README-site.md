@@ -3,8 +3,8 @@
 A static site, served by GitHub Pages from this `docs/` folder, that replays every recorded repair run:
 
 - **Overview**: what the agent does, the two referees, and correct runs per version and test set (computed from the data).
-- **Scoreboard** (`#set=tuned`, `#set=heldout`, `#set=heldout2`, `#set=heldout3`): every case, every version, one
-  mark per run.
+- **Scoreboard** (`#set=tuned`, `#set=heldout`, `#set=heldout2`, `#set=heldout3`, `#set=heldout4`): every case,
+  every version, one mark per run.
 - **Replay** (`#case=<id>&v=v1,v4,v5&run=1&step=3`): versions side by side, stepping in sync, with each tool call,
   its result, its tokens and time, the verdict, and a chart of input tokens per model call.
 - **Check a repair** (`#check`, `#check&example=2`): paste an original and a repaired workflow; n8n-lint and the diff
@@ -35,14 +35,14 @@ From the project folder, v1–v5 on the tuned set and held-out sets 1 and 2, plu
 python3 export_site.py out/rec2.jsonl out/rec2-think.jsonl --out docs/data
 ```
 
-Add v6 and held-out set 3 (v1–v6 and v6t):
+Add v6 and held-out set 3 (v1–v6 and v6t), then v7 and held-out set 4 (v1–v7), as the site has it now:
 
 ```bash
-python3 export_site.py out/rec2.jsonl out/rec2-think.jsonl out/rec2-v6.jsonl out/rec3.jsonl --out docs/data
+python3 export_site.py out/rec2.jsonl out/rec2-think.jsonl out/rec2-v6.jsonl out/rec3.jsonl out/rec4.jsonl --out docs/data
 ```
 
-Don't add `out/dev-v5.jsonl` or `out/dev-v6.jsonl` to either: they hold the same (case, version, run) as `rec2` and
-`rec2-v6`. The script stops when a run appears twice, because duplicates would double the counts. It also removes
+Don't add `out/dev-v5.jsonl` or `out/dev-v6.jsonl`: they hold the same (case, version, run) as `rec2` and
+`rec2-v6`. (`out/dev-v7.jsonl`, v7's development runs on held-out sets 2 and 3, isn't on the site.) The script stops when a run appears twice, because duplicates would double the counts. It also removes
 case files that an older export left in `data/cases/`.
 
 `export_site.py` reads recorded runs, judges each one again with the current `referee.py`, and writes:
@@ -62,7 +62,8 @@ timings, token counts and outcomes are kept. These are replaced by a placeholder
 - every tool argument except node names, field paths and flags (so `old`, `new`, `value`, submit summaries and the
   raw text of replies that weren't valid JSON);
 - the expression that n8n-lint quotes in a broken-expression error (in lint results, refused submits and
-  `lint_before`);
+  `lint_before`), and the field value v7's hints quote (`its exact current value is "…"`) or its submit quotes when it
+  refuses a stray bracket;
 - the values in the referee's change lines (the path stays, e.g. `nodes.Send.parameters.url: changed (values hidden)`).
 
 Then the script cuts every string from the private workflows into 25-character pieces, leaving out pieces that also
@@ -70,8 +71,9 @@ appear in a public workflow, in `lib/lint.mjs` or in a node name. It stops with 
 found in a private case file it is about to write.
 
 The site reads whatever versions and sets the data contains. Nothing is hard-coded: the scoreboard columns, the
-headline numbers and the "Start here" links are all computed from `data/index.json`, so a new export replaces the
-numbers everywhere. Unknown versions are shown after v1–v6, v4t, v5t, v6t. Sets with no cases in the data get no
+headline numbers and the "Start here" links are all computed from `data/index.json` (the one exception: the "v6
+changed it silently; v7 didn't" link looks for that pattern on held-out set 4), so a new export replaces the
+numbers everywhere. Unknown versions are shown after v1–v7, v4t, v5t, v6t. Sets with no cases in the data get no
 scoreboard tab.
 
 ## Preview locally
@@ -127,7 +129,7 @@ broken index just shows "No examples yet".
 
 ## Things to edit by hand
 
-- The video link: `<a id="video-link" href="#">Video (coming soon)</a>` in `index.html`.
+- The video link: `<a id="video-link" href="…">` in `index.html`.
 - The intro, referee and method text: also in `index.html`. Tool descriptions per version are in `VERSION_TOOLS`
   and `TOOL_HELP` at the top of `app.js` (taken from the tool descriptions in `agent.py`).
 

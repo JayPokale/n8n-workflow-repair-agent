@@ -8,9 +8,9 @@ import { judge } from "./referee.js";
 
 // ------------------------------------------------------------------ constants
 
-const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v4t", "v5t", "v6t"];
-const SET_ORDER = ["tuned", "heldout", "heldout2", "heldout3"];
-const KIND_ORDER = ["rename", "expr", "typo", "conn", "paren", "src", "quote", "space", "combo"];
+const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v4t", "v5t", "v6t"];
+const SET_ORDER = ["tuned", "heldout", "heldout2", "heldout3", "heldout4"];
+const KIND_ORDER = ["rename", "expr", "typo", "conn", "paren", "bracket", "src", "quote", "space", "combo"];
 // Versions compared side by side when the link doesn't say: v1 and the two newest versions in the data
 // (v1, v4, v5 without v6; v1, v5, v6 with it). Set by loadIndex().
 let DEFAULT_COMPARE = ["v1", "v4", "v5"];
@@ -18,9 +18,11 @@ let DEFAULT_COMPARE = ["v1", "v4", "v5"];
 const BUILT_FROM = [
   { set: "heldout", from: "v4", to: "v5" },
   { set: "heldout2", from: "v5", to: "v6" },
+  { set: "heldout3", from: "v6", to: "v7" },
 ];
 // Held-out sets made after a version was frozen, with the kinds of break that were new in them.
 const FRESH_SETS = [
+  { set: "heldout4", after: "v7", kinds: ["bracket", "combo"] },
   { set: "heldout3", after: "v6", kinds: ["quote", "space", "combo"] },
   { set: "heldout2", after: "v5", kinds: ["paren", "src", "combo"] },
 ];
@@ -32,15 +34,16 @@ const OUTCOMES = {
   still_broken: { label: "Still broken", short: "broken", desc: "Lint errors are left." },
 };
 const KINDS = {
-  rename: { label: "Renamed node", desc: "A node was renamed outside the editor; expressions and connections still use the old name." },
+  rename: { label: "Renamed node", desc: "A node was renamed outside the editor (\"v2\", \"(copy)\", \" - copy\" and so on); expressions and connections still use the old name." },
   expr: { label: "Missing }}", desc: "An expression lost its closing }}." },
-  typo: { label: "Misspelt reference", desc: "One reference to another node is misspelt: the wrong capitalisation, or a dropped letter." },
-  conn: { label: "Misspelt connection", desc: "A connection points at a misspelt node name." },
+  typo: { label: "Misspelt reference", desc: "One reference to another node is misspelt: the wrong capitalisation, a dropped letter or two swapped letters." },
+  conn: { label: "Misspelt connection", desc: "A connection points at a misspelt node name, or at the name with an invisible trailing space." },
   paren: { label: "Missing )", desc: "An expression lost a closing parenthesis." },
+  bracket: { label: "Missing ]", desc: "An expression lost a closing square bracket." },
   src: { label: "Misfiled connections", desc: "One node's connections are filed under a misspelt version of its name." },
   quote: { label: "Missing quote", desc: "An expression lost a closing quote." },
   space: { label: "Trailing space", desc: "One node's connections are filed under its name plus an invisible trailing space." },
-  combo: { label: "Two breaks", desc: "Two breaks at once: a renamed node and a missing }}, or a misspelt connection and a missing )." },
+  combo: { label: "Two breaks", desc: "Two breaks at once: a renamed node and a missing }}, a misspelt connection and a missing ), or a misspelt reference and a missing }}." },
 };
 // What each tool does, from the tool descriptions in agent.py. Shown when hovering a tool name.
 const TOOL_HELP = {
@@ -56,7 +59,7 @@ const TOOL_HELP = {
   list_connections: "Every connection touching one node, with missing names marked.",
   fix_connection: "Point one node's connections at another existing node.",
   rename_source: "Move the connections filed under a missing node name to an existing node.",
-  submit: "Finish. Refused while lint errors remain; from v5 on, also refused for deleted nodes, changed node types and new self-loops.",
+  submit: "Finish. Refused while lint errors remain; from v5 on, also refused for deleted nodes, changed node types and new self-loops; from v7 on, also for changed text outside {{ }}.",
   invalid: "The model's reply wasn't valid JSON, so no tool ran.",
 };
 // Tools per version (V2_TOOLS..V5_TOOLS in agent.py), for the Method page.
@@ -75,6 +78,10 @@ const VERSION_TOOLS = {
 VERSION_TOOLS.v6 = { tools: VERSION_TOOLS.v5.tools,
   how: "The same tools as v5. Each lint error ends with a suggested fix: rename the node back, point the connection at "
     + "the right node, or the path of the field to edit. A run whose submit was never accepted returns the workflow unchanged." };
+VERSION_TOOLS.v7 = { tools: VERSION_TOOLS.v5.tools,
+  how: "The same tools and hints as v6, but a hint for a broken expression quotes the field's exact current value. submit "
+    + "also refuses a repair that changed the text outside {{ }} of an expression, or left whitespace or a stray closing "
+    + "bracket after the last }}." };
 VERSION_TOOLS.v4t = { tools: VERSION_TOOLS.v4.tools, how: "The same tools as v4, with the model's thinking turned on." };
 VERSION_TOOLS.v5t = { tools: VERSION_TOOLS.v5.tools, how: "The same tools as v5, with the model's thinking turned on." };
 VERSION_TOOLS.v6t = { tools: VERSION_TOOLS.v6.tools, how: "The same tools and hints as v6, with the model's thinking turned on." };
@@ -442,6 +449,16 @@ function startHere() {
     picks.push({ title: "Lint-clean, but not the same workflow",
       text: `v1 pasted the whole workflow back. The linter passed it, but the diff found a change. ${silent.workflow}: ${silent.what}.`,
       hash: caseHash(silent.id, compare(silent, ["v1", ...DEFAULT_COMPARE]), null, 0, at(silent, "v1", "changed_behaviour")) });
+  }
+
+  // The slip v7 was built to stop: on a set made after v7 was frozen, v6 passed the linter but changed the
+  // workflow, and v7 got the same case right every time.
+  const slip = preferred.find((c) => c.set === "heldout4" && outcomesOf(c, "v6").includes("changed_behaviour")
+    && has(c, "v7") && outcomesOf(c, "v7").every((o) => o === "correct"));
+  if (slip) {
+    picks.push({ title: "v6 changed it silently; v7 didn't",
+      text: `${setTitle(slip.set)} was made after v7 was frozen. ${slip.workflow}: ${slip.what}. v6's repair passed the linter but left a space after the closing }}, so n8n reads the value as text with a space on the end.`,
+      hash: caseHash(slip.id, compare(slip, ["v1", "v6", "v7"]), null, 0, at(slip, "v6", "changed_behaviour")) });
   }
 
   let gap = null;

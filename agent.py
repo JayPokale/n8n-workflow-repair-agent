@@ -630,6 +630,117 @@ def run_v6(case, usage, log, max_steps=12):
     return wf
 
 
+# ---------------------------------------------------------------- v7: show the exact value, guard the literal text
+# Fixes for what the held-out set 3 traces showed for v6 (after the referee stopped ignoring text outside {{ }}):
+# a lost "}}" leaves "={{ $json.send " with a trailing space; v6's hint pointed straight at edit_field, the model's
+# "old" text dropped the invisible space, and the space was left after the new "}}" (24 of 24 silent changes).
+# v7 quotes the field's current value in the hint, and its submit refuses a repair that changed the text outside
+# {{ }}, or that leaves only whitespace or an unmatched closing bracket after the last "}}". Frozen before set 4.
+
+def literal_problems(start, wf):
+    from cases import walk
+    from referee import expr_segments
+    probs = []
+    before = {n.get("id"): n for n in start["nodes"]}
+    for n in wf["nodes"]:
+        b = before.get(n.get("id"))
+        if not b:
+            continue
+        old_fields = dict(walk(b.get("parameters", {})))
+        for path, s in walk(n.get("parameters", {})):
+            if not s.startswith("="):
+                continue
+            segs = expr_segments(s)
+            if segs is None:
+                continue
+            lits = [t for code, t in segs if not code]
+            old = old_fields.get(path)
+            old_segs = expr_segments(old) if isinstance(old, str) and old.startswith("=") else None
+            where = f"{n['name']} {path_str(path)}"
+            if old_segs is not None:
+                if [t for code, t in old_segs if not code] != lits:
+                    probs.append(f"- {where}: the text outside {{{{ }}}} changed; only the expression should change")
+                continue
+            if lits[-1] and not lits[-1].strip():
+                probs.append(f"- {where}: {json.dumps(lits[-1])} is left after the last }}}}; remove it")
+            joined = "".join(lits)
+            if sum(joined.count(c) for c in ")]}") > sum(joined.count(c) for c in "([{"):
+                probs.append(f"- {where}: a closing bracket was left outside {{{{ }}}}: {json.dumps(s[-60:])}")
+    return probs
+
+
+def findings_text7(wf):
+    out = []
+    for line in findings_text6(wf).splitlines():
+        out.append(line)
+        m = re.match(r'\s+suggested fix: edit_field \{"node": (".*?"), "path": (".*?"), \.\.\.\}$', line)
+        if m:
+            node, path = json.loads(m.group(1)), json.loads(m.group(2))
+            n = next((x for x in wf["nodes"] if x["name"] == node), None)
+            from cases import walk
+            value = dict(walk((n or {}).get("parameters", {}))).get(parse_path(path))
+            if isinstance(value, str):
+                tool = "set_field" if len(value) < 400 else "edit_field"
+                out[-1] = (f'    suggested fix: {tool} on {json.dumps(node)} {json.dumps(path)}; its exact current value is '
+                           f'{json.dumps(value[-160:] if len(value) > 160 else value, ensure_ascii=False)}'
+                           + (" (the end of it)" if len(value) > 160 else ""))
+    return "\n".join(out)
+
+
+def run_tool7(wf, tool, a, start):
+    if tool == "lint":
+        return findings_text7(wf), True, False
+    if tool == "submit":
+        problems = guard_problems(start, wf) + literal_problems(start, wf)
+        if problems:
+            return "Refused:\n" + "\n".join(problems), False, False
+        return "Accepted.", True, True
+    return run_tool5(wf, tool, a, start)
+
+
+def run_v7(case, usage, log, max_steps=12):
+    wf = copy.deepcopy(case["broken"])
+    start = copy.deepcopy(case["broken"])
+    msgs = [{"role": "system", "content": V6_SYSTEM},
+            {"role": "user", "content": f"This n8n workflow is broken. The checker says:\n{findings_text7(wf)}"}]
+    failed, accepted = {}, False
+    for _ in range(max_steps):
+        shorten_history(msgs)
+        content, _ = chat(msgs, V5_SCHEMA, 2000, usage)
+        msgs.append({"role": "assistant", "content": content})
+        try:
+            step = json.loads(content)
+            tool, args = step["tool"], step.get("arguments") or {}
+        except Exception:
+            tool, args = "invalid", {"raw": (content or "")[:200]}
+        key = json.dumps([tool, args], sort_keys=True)
+        repeat = key in failed
+        with tool_span(tool, args) as s:
+            if repeat:
+                out, ok, done = (f"You already made this exact call and it failed with: {failed[key][:300]}\n"
+                                 "Do something different."), False, False
+            elif tool == "invalid":
+                out, ok, done = "Reply with valid JSON.", False, False
+            else:
+                out, ok, done = run_tool7(wf, tool, args, start)
+            s.set_attribute("gen_ai.tool.output", out[:4000])
+            s.set_attribute("repair.repeated_call", repeat)
+            if not ok:
+                s.status = "error"
+                failed.setdefault(key, out)
+        log.append(step_log(usage, tool, args, ok, out, repeat))
+        msgs.append({"role": "user", "content": f"Tool result:\n{out}"})
+        if done:
+            accepted = True
+            break
+    if not accepted:            # fail safe, as in v6
+        log.append({"tool": "give_up", "args": {}, "ok": False, "repeat": False,
+                    "result": "No accepted submit within 12 steps: returning the workflow unchanged.",
+                    "in": 0, "out_tok": 0, "ms": 0})
+        return start
+    return wf
+
+
 # ---------------------------------------------------------------- silent changes become Sentry issues
 
 def change_kinds(changes):
@@ -669,7 +780,7 @@ def report_issue(outcome, changes, version, case):
 
 # ---------------------------------------------------------------- one traced run
 
-VERSIONS = {"v1": run_v1, "v2": run_v2, "v3": run_v3, "v4": run_v4, "v5": run_v5, "v6": run_v6}
+VERSIONS = {"v1": run_v1, "v2": run_v2, "v3": run_v3, "v4": run_v4, "v5": run_v5, "v6": run_v6, "v7": run_v7}
 
 
 def run(case, version, run_no):

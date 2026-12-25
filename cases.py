@@ -361,7 +361,143 @@ def break_combo3(wf):
     return r2[0], r1[1] + "; " + r2[1]
 
 
-def cases(heldout=False, fresh=False, third=False):
+# ---------------------------------------------------------------- held-out set 4 (generated after v7 was frozen)
+# Other targets again, two swapped letters, a lost "]", a trailing space on a connection target, and a pair of breaks
+# not seen before (a misspelt reference plus a lost "}}").
+
+def swap_letters(name):
+    """'Settings' -> 'Settigns': swap two different adjacent letters near the middle."""
+    for k in list(range(len(name) // 2, len(name) - 1)) + list(range(1, len(name) // 2)):
+        a, b = name[k], name[k + 1]
+        if a.isalpha() and b.isalpha() and a.lower() != b.lower():
+            return name[:k] + b + a + name[k + 2:]
+    return None
+
+
+def break_rename4(wf):
+    counts = ref_counts(wf)
+    linked = {src for src, _, _, _ in _each_conn(wf)} | {c["node"] for _, _, _, c in _each_conn(wf)}
+    ranked = sorted((n["name"] for n in real_nodes(wf) if n["name"] in linked), key=lambda x: (counts.get(x, 0), x))
+    if not ranked:
+        return None
+    name = ranked[0]
+    w = copy.deepcopy(wf)
+    next(n for n in w["nodes"] if n["name"] == name)["name"] = name + " - copy"
+    return w, f'renamed "{name}" to "{name} - copy"'
+
+
+def break_expr4(wf):
+    cands = [(i, path, s) for i, n in enumerate(wf["nodes"]) for path, s in walk(n.get("parameters", {}))
+             if s.startswith("=") and s.rstrip().endswith("}}") and n8n_lint.expression_problem(s) is None]
+    for i, path, s in rotate(cands, 0.4):
+        w = copy.deepcopy(wf)
+        k = s.rstrip().rfind("}}")
+        set_at(w["nodes"][i]["parameters"], path, s[:k] + s[k + 2:])
+        if len(errors(w)) > len(errors(wf)):
+            return w, f'removed the closing }}}} from an expression in "{wf["nodes"][i]["name"]}"'
+    return None
+
+
+def break_bracket(wf):
+    """New kind: an expression lost a closing ']'."""
+    cands = [(i, path, s) for i, n in enumerate(wf["nodes"]) for path, s in walk(n.get("parameters", {}))
+             if s.startswith("=") and "]" in s and n8n_lint.expression_problem(s) is None]
+    for i, path, s in rotate(cands, 0.5):
+        k = s.rfind("]")
+        w = copy.deepcopy(wf)
+        set_at(w["nodes"][i]["parameters"], path, s[:k] + s[k + 1:])
+        if len(errors(w)) > len(errors(wf)):
+            return w, f'removed a closing "]" from an expression in "{wf["nodes"][i]["name"]}"'
+    return None
+
+
+def break_paren4(wf):
+    cands = [(i, path, s) for i, n in enumerate(wf["nodes"]) for path, s in walk(n.get("parameters", {}))
+             if s.startswith("=") and ")" in s and n8n_lint.expression_problem(s) is None]
+    for i, path, s in rotate(cands, 0.9):
+        k = s.rfind(")")
+        w = copy.deepcopy(wf)
+        set_at(w["nodes"][i]["parameters"], path, s[:k] + s[k + 1:])
+        if len(errors(w)) > len(errors(wf)):
+            return w, f'removed a closing ")" from an expression in "{wf["nodes"][i]["name"]}"'
+    return None
+
+
+def break_quote4(wf):
+    cands = [(i, path, s) for i, n in enumerate(wf["nodes"]) for path, s in walk(n.get("parameters", {}))
+             if s.startswith("=") and "'" in s and n8n_lint.expression_problem(s) is None]
+    for i, path, s in rotate(cands, 0.15):
+        k = s.find("'", s.find("'") + 1)
+        if k < 0:
+            continue
+        w = copy.deepcopy(wf)
+        set_at(w["nodes"][i]["parameters"], path, s[:k] + s[k + 1:])
+        if len(errors(w)) > len(errors(wf)):
+            return w, f'removed a quote from an expression in "{wf["nodes"][i]["name"]}"'
+    return None
+
+
+def break_typo4(wf):
+    names = {n["name"] for n in wf["nodes"]}
+    cands = [(i, path, s, m) for i, n in enumerate(wf["nodes"]) for path, s in walk(n.get("parameters", {}))
+             for m in NODE_REF.finditer(s) if m.group(2) in names]
+    for i, path, s, m in rotate(cands, 0.35):
+        ref, bad = m.group(2), swap_letters(m.group(2))
+        if not bad or bad in names:
+            continue
+        w = copy.deepcopy(wf)
+        set_at(w["nodes"][i]["parameters"], path, s[: m.start(2)] + bad + s[m.end(2):])
+        return w, f'misspelt a reference in "{wf["nodes"][i]["name"]}": "{bad}" instead of "{ref}"'
+    return None
+
+
+def break_conn4(wf):
+    names = {n["name"] for n in wf["nodes"]}
+    targets = [(src, t, oi, bi, c["node"]) for src, by_type in wf.get("connections", {}).items()
+               for t, outs in by_type.items() for oi, b in enumerate(outs or []) for bi, c in enumerate(b or [])]
+    for src, t, oi, bi, dst in rotate(targets, 0.6):
+        bad = dst + " "
+        if bad in names:
+            continue
+        w = copy.deepcopy(wf)
+        w["connections"][src][t][oi][bi]["node"] = bad
+        return w, f'the connection {src} -> {dst} points at "{dst} " (a trailing space)'
+    return None
+
+
+def break_combo4(wf):
+    r1 = break_typo4(wf)
+    if not r1:
+        return None
+    r2 = break_expr4(r1[0])
+    if not r2:
+        return None
+    return r2[0], r1[1] + "; " + r2[1]
+
+
+def cases(heldout=False, fresh=False, third=False, fourth=False):
+    if fourth:
+        seen = {json.dumps(c["broken"], sort_keys=True)
+                for c in cases() + cases(heldout=True) + cases(fresh=True) + cases(third=True)}
+        kinds = (("rename", break_rename4), ("expr", break_expr4), ("bracket", break_bracket), ("paren", break_paren4),
+                 ("quote", break_quote4), ("typo", break_typo4), ("conn", break_conn4), ("combo", break_combo4))
+        out = []
+        for rel in WORKFLOWS:
+            path = HERE / "workflows" / rel
+            if not path.exists():
+                continue
+            wf = json.loads(path.read_text())
+            for kind, fn in kinds:
+                r = fn(wf)
+                if r and json.dumps(r[0], sort_keys=True) not in seen:
+                    seen.add(json.dumps(r[0], sort_keys=True))
+                    out.append({"id": f"{Path(rel).stem}:{kind}****", "kind": kind, "what": r[1], "set": "heldout4",
+                                "original": wf, "broken": r[0]})
+        return out
+    return _cases(heldout, fresh, third)
+
+
+def _cases(heldout=False, fresh=False, third=False):
     """heldout: cases built from different targets, never used while changing v1-v4.
     fresh: held-out set 2, generated after v5 was frozen; never used while changing v1-v5.
     third: held-out set 3, generated after v6 was frozen; never used while changing any version."""
@@ -400,9 +536,9 @@ def cases(heldout=False, fresh=False, third=False):
 
 
 def all_cases():
-    return cases() + cases(heldout=True) + cases(fresh=True) + cases(third=True)
+    return cases() + cases(heldout=True) + cases(fresh=True) + cases(third=True) + cases(fourth=True)
 
 
 if __name__ == "__main__":
-    for c in cases(heldout="--heldout" in sys.argv, fresh="--fresh" in sys.argv, third="--third" in sys.argv):
+    for c in cases(heldout="--heldout" in sys.argv, fresh="--fresh" in sys.argv, third="--third" in sys.argv, fourth="--fourth" in sys.argv):
         print(f'{c["id"]:<40} {len(errors(c["broken"])):>2} errors  {c["what"]}')

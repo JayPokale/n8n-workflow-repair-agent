@@ -4,3 +4,6 @@ post-freeze edit 2026-12-25 02:24 IST: OpenAI client max_retries 2 -> 5 after co
 31d1b44bae500d7faa6825d85ae90e6f040f89a74a0986594145f5606d763871  agent.py
 v6 frozen 2026-12-25 02:51:37 IST before held-out set 3 existed
 34fe867c8084ec64c9ec7d31e86b708080069e479a09bfece35c058cc65ce7a9  agent.py
+v7 frozen 2026-12-25 10:50:05 IST before held-out set 4 existed (and after the referee was fixed to compare text outside {{ }} exactly)
+f0db76e6047c02893af0e46f7e3641246d0ad7e5f5e38b116e3b7216f68c9f10  agent.py
+9561ae3cd1e28405b9b53cc2a7e4d7fefbba2bae853b7350037621db0a9f9a3d  referee.py
