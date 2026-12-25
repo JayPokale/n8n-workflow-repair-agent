@@ -53,7 +53,7 @@
   },
   "heldout2": {
    "title": "Held-out set 2",
-   "what": "58 cases generated after v5 was frozen, including three kinds of break no version was designed for. v6 was built from v5's failures here."
+   "what": "58 cases first run after v5 was frozen, including three kinds of break no version was designed for. v6 was built from v5's failures here."
   },
   "heldout4": {
    "title": "Held-out set 4",

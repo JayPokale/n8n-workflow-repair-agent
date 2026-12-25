@@ -43,7 +43,7 @@ VERSIONS = {
 SETS = {
     "tuned": {"title": "Tuned set", "what": "24 broken workflows. Every change from v2 to v4 was made while looking at these."},
     "heldout": {"title": "Held-out set 1", "what": "30 cases v1–v4 never saw, including a new kind of break (a connection to a node name with the wrong capitalisation). v5 was built from v4's failures here."},
-    "heldout2": {"title": "Held-out set 2", "what": "58 cases generated after v5 was frozen, including three kinds of break no version was designed for. v6 was built from v5's failures here."},
+    "heldout2": {"title": "Held-out set 2", "what": "58 cases first run after v5 was frozen, including three kinds of break no version was designed for. v6 was built from v5's failures here."},
     "heldout4": {"title": "Held-out set 4", "what": "51 cases generated after v7 was frozen: two swapped letters, a trailing space on a connection target, a new pair of breaks and one lost ]. No version was built while looking at it."},
     "heldout3": {"title": "Held-out set 3", "what": "66 cases generated after v6 was frozen: misspellings that drop a letter, an invisible trailing space, a lost quote and a new pair of breaks. v7 was built from v6's silent changes here and on the earlier sets."},
 }

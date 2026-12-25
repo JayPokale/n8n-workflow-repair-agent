@@ -1,7 +1,7 @@
 [
  {
   "title": "Pasted into a chatbot: lint-clean, but the AI model changed",
-  "file": "examples/v1-lead-qualifier-typo.json",
+  "file": "examples/v1-support-assistant-typo.json",
   "expected": "changed_behaviour"
  },
  {

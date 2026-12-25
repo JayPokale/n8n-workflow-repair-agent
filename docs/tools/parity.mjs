@@ -10,7 +10,7 @@
 import { readFileSync } from "node:fs";
 import { judge } from "../referee.js";
 
-const file = process.argv[2] || "/tmp/claude-1000/parity.jsonl";
+const file = process.argv[2] || "/tmp/parity.jsonl";
 let text;
 try {
   text = readFileSync(file, "utf8");

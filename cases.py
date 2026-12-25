@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import n8n_lint  # noqa: E402  (copy of factory/kit/n8n-lint/n8n_lint.py, kept in sync by its sync_copies.sh)
+import n8n_lint  # noqa: E402
 from n8n_lint import NODE_REF  # noqa: E402
 
 # Real workflows the cases are built from. Missing files are skipped, so the public repo (which has only

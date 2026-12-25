@@ -13,7 +13,7 @@ Each run ends as **correct**, **cosmetic only**, **behaviour changed** (lint-cle
 
 ## Results
 
-Qwen 122B on a self-hosted vLLM server, 3 runs per case, 5,205 recorded repairs in all (35.7M tokens). Each version was changed only after reading the previous version's traces, and each held-out set was generated after the version it tests was frozen ([`results/frozen.txt`](results/frozen.txt)). Full tables: [`results/scorecard.md`](results/scorecard.md).
+Qwen 122B on a self-hosted vLLM server, 3 runs per case, 5,205 recorded repairs in all (35.7M tokens). Each version was changed only after reading the previous version's traces. Held-out set 1 was built after v4 was finished; sets 2 to 4 were each run only after the version they test was frozen, and sets 3 and 4 were generated after it ([`results/frozen.txt`](results/frozen.txt)). Full tables: [`results/scorecard.md`](results/scorecard.md).
 
 **A bug in my own referee.** Until 25 Dec, `referee.py` ignored all whitespace in an expression, including the text outside `{{ }}`. A fact-check of the write-up caught it: a repair that leaves a space after the closing `}}` turns `={{ $json.output.label }}` (`"hot"`) into `"hot "`, and an IF node that checks for `"hot"` would stop matching. Judged again with the fixed referee, 153 runs that had counted as correct became *behaviour changed*, every one of them a space left after `}}`. v4 and v5 drop from 72/72 to 66/72 on the tuned set, and v6 from 193/198 to 174/198 on held-out set 3. v7 was built to stop this, frozen, and then tested on a new held-out set 4.
 

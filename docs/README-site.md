@@ -18,7 +18,7 @@ offline from any static host. All links between files are relative.
 |---|---|
 | `index.html`, `style.css`, `app.js` | the page, its styles, and the views (hash routing) |
 | `referee.js` | the diff referee, ported line by line from `../referee.py` |
-| `lib/lint.mjs` | n8n-lint for the browser, an unchanged copy of `factory/products/n8n-workflow-lint/lint.mjs` |
+| `lib/lint.mjs` | n8n-lint for the browser (the same checker as `../n8n_lint.py`, in JavaScript) |
 | `data/index.json`, `data/cases/*.json` | the recorded runs, written by `../export_site.py` |
 | `examples/` | worked examples for the Check page (see below) |
 | `img/` | Sentry screenshots, also used by the DEV post |
@@ -88,9 +88,12 @@ Then open <http://localhost:8000/>. Opening `index.html` straight from disk does
 ## Check that the browser referee matches the Python one
 
 ```bash
-python3 docs/tools/make_parity.py out/rec2.jsonl out/rec2-think.jsonl out/rec2-v6.jsonl out/rec3.jsonl \
-  > /tmp/claude-1000/parity.jsonl              # every recorded repair, judged by referee.py
-node docs/tools/parity.mjs                     # Node 20+; or: node docs/tools/parity.mjs other-file.jsonl
+python3 docs/tools/make_parity.py out/final.jsonl out/heldout.jsonl out/rec2.jsonl out/rec2-think.jsonl \
+  out/rec2-v6.jsonl out/rec3.jsonl out/rec4.jsonl > /tmp/parity.jsonl   # all 5,205 recorded repairs, judged by referee.py
+node docs/tools/parity.mjs /tmp/parity.jsonl  # Node 20+
+
+# From a public clone, the published runs (5 public workflows) work the same way:
+python3 docs/tools/make_parity.py results/*.jsonl.gz > /tmp/parity.jsonl && node docs/tools/parity.mjs /tmp/parity.jsonl
 ```
 
 `parity.mjs` runs `judge()` from `referee.js` on every line, prints each mismatch (outcome, lint errors left, or a
