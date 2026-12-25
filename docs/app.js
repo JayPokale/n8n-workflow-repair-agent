@@ -37,7 +37,7 @@ const KINDS = {
   rename: { label: "Renamed node", desc: "A node was renamed outside the editor (\"v2\", \"(copy)\", \" - copy\" and so on); expressions and connections still use the old name." },
   expr: { label: "Missing }}", desc: "An expression lost its closing }}." },
   typo: { label: "Misspelt reference", desc: "One reference to another node is misspelt: the wrong capitalisation, a dropped letter or two swapped letters." },
-  conn: { label: "Misspelt connection", desc: "A connection points at a misspelt node name, or at the name with an invisible trailing space." },
+  conn: { label: "Misspelt connection", desc: "A connection points at a wrong version of a node name: other capitalisation, a misspelling, or an invisible trailing space." },
   paren: { label: "Missing )", desc: "An expression lost a closing parenthesis." },
   bracket: { label: "Missing ]", desc: "An expression lost a closing square bracket." },
   src: { label: "Misfiled connections", desc: "One node's connections are filed under a misspelt version of its name." },

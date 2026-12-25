@@ -36,15 +36,15 @@ VERSIONS = {
     "v5": {"title": "v5 · connections + guard", "what": "Sees and fixes connections, suggests the closest node name, refuses self-loops, deleted nodes and type changes."},
     "v4t": {"title": "v4 + thinking", "what": "v4 with the model's thinking turned on."},
     "v5t": {"title": "v5 + thinking", "what": "v5 with the model's thinking turned on."},
-    "v6": {"title": "v6 · errors that name the fix", "what": "Each lint error carries the exact fix (rename back, retarget a connection, the field path); never returns a repair its own submit refused."},
+    "v6": {"title": "v6 · errors that name the fix", "what": "Lint errors carry a suggested fix (rename back, retarget a connection, or the field to edit); never returns a repair its own submit refused."},
     "v6t": {"title": "v6 + thinking", "what": "v6 with the model's thinking turned on."},
-    "v7": {"title": "v7 · exact values + literal-text guard", "what": "Hints quote the field's exact current value; submit refuses a repair that changed text outside {{ }} or left whitespace or a stray bracket after the last }}."},
+    "v7": {"title": "v7 · exact values + literal-text guard", "what": "Hints quote the field's exact current value; submit also refuses changes to the text outside {{ }}."},
 }
 SETS = {
     "tuned": {"title": "Tuned set", "what": "24 broken workflows. Every change from v2 to v4 was made while looking at these."},
-    "heldout": {"title": "Held-out set 1", "what": "30 cases v1–v4 never saw, including a new kind of break (a connection to a misspelt node). v5 was built from v4's failures here."},
+    "heldout": {"title": "Held-out set 1", "what": "30 cases v1–v4 never saw, including a new kind of break (a connection to a node name with the wrong capitalisation). v5 was built from v4's failures here."},
     "heldout2": {"title": "Held-out set 2", "what": "58 cases generated after v5 was frozen, including three kinds of break no version was designed for. v6 was built from v5's failures here."},
-    "heldout4": {"title": "Held-out set 4", "what": "51 cases generated after v7 was frozen: two swapped letters, a lost ], a trailing space on a connection target and a new pair of breaks. No version was built while looking at it."},
+    "heldout4": {"title": "Held-out set 4", "what": "51 cases generated after v7 was frozen: two swapped letters, a trailing space on a connection target, a new pair of breaks and one lost ]. No version was built while looking at it."},
     "heldout3": {"title": "Held-out set 3", "what": "66 cases generated after v6 was frozen: misspellings that drop a letter, an invisible trailing space, a lost quote and a new pair of breaks. v7 was built from v6's silent changes here and on the earlier sets."},
 }
 # Tool arguments shown for private workflows: node names, field paths and flags. Everything else (submit summaries,

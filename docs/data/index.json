@@ -31,7 +31,7 @@
   },
   "v6": {
    "title": "v6 · errors that name the fix",
-   "what": "Each lint error carries the exact fix (rename back, retarget a connection, the field path); never returns a repair its own submit refused."
+   "what": "Lint errors carry a suggested fix (rename back, retarget a connection, or the field to edit); never returns a repair its own submit refused."
   },
   "v6t": {
    "title": "v6 + thinking",
@@ -39,7 +39,7 @@
   },
   "v7": {
    "title": "v7 · exact values + literal-text guard",
-   "what": "Hints quote the field's exact current value; submit refuses a repair that changed text outside {{ }} or left whitespace or a stray bracket after the last }}."
+   "what": "Hints quote the field's exact current value; submit also refuses changes to the text outside {{ }}."
   }
  },
  "sets": {
@@ -49,7 +49,7 @@
   },
   "heldout": {
    "title": "Held-out set 1",
-   "what": "30 cases v1–v4 never saw, including a new kind of break (a connection to a misspelt node). v5 was built from v4's failures here."
+   "what": "30 cases v1–v4 never saw, including a new kind of break (a connection to a node name with the wrong capitalisation). v5 was built from v4's failures here."
   },
   "heldout2": {
    "title": "Held-out set 2",
@@ -57,7 +57,7 @@
   },
   "heldout4": {
    "title": "Held-out set 4",
-   "what": "51 cases generated after v7 was frozen: two swapped letters, a lost ], a trailing space on a connection target and a new pair of breaks. No version was built while looking at it."
+   "what": "51 cases generated after v7 was frozen: two swapped letters, a trailing space on a connection target, a new pair of breaks and one lost ]. No version was built while looking at it."
   },
   "heldout3": {
    "title": "Held-out set 3",
