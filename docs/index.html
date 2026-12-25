@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n repair agent: every run, replayed</title>
+<meta name="description" content="An agent that repairs broken n8n workflows. Replay every recorded run step by step, compare versions side by side, and check a repair in your browser.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234338ca'/%3E%3Cpath d='M8 9h7v6H8zM17 17h7v6h-7zM11.5 15v5h5.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip-link">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4338ca"/><path d="M8 9h7v6H8zM17 17h7v6h-7zM11.5 15v5h5.5" fill="none" stroke="#fff" stroke-width="2.2"/></svg>
+      n8n repair agent
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#" data-nav="overview">Overview</a>
+      <a href="#set=tuned" data-nav="board">Scoreboard</a>
+      <a href="#check" data-nav="check">Check a repair</a>
+      <a href="#method" data-nav="method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+
+    <!-- ============================================================ overview -->
+    <section id="view-overview" class="view" aria-labelledby="overview-title">
+      <div class="hero">
+        <h1 id="overview-title" tabindex="-1">An n8n repair agent, replayed run by run</h1>
+        <p class="lead">This agent repairs broken n8n workflows. Each version of it repaired the same broken workflows,
+          and every run was recorded and traced with Sentry. Here you can replay any run step by step, compare versions
+          side by side, and check a repair yourself.</p>
+        <p class="links">
+          <a href="https://dev.to/jaypokale/72-of-72-on-my-tests-71-of-90-on-new-ones-tracing-an-n8n-repair-agent-with-sentry-2jhm">Read the DEV post</a>
+          <a href="https://github.com/JayPokale/n8n-workflow-repair-agent">Code on GitHub</a>
+          <a id="video-link" href="https://youtu.be/3ZLH16LyDdk">Watch the 2-minute video</a>
+        </p>
+      </div>
+
+      <h2>How a repair is judged</h2>
+      <div class="referees">
+        <div class="panel referee">
+          <h3>1. n8n-lint: is it valid?</h3>
+          <p class="tagline">The linter says the workflow is valid.</p>
+          <p class="muted">It looks for references to nodes that don't exist, broken expressions and connections to
+            missing nodes. It's the same checker that runs free at
+            <a href="https://studio.jaypokale.me/n8n-workflow-checker">studio.jaypokale.me</a>.</p>
+        </div>
+        <div class="panel referee">
+          <h3>2. The diff: does it still do the same thing?</h3>
+          <p class="tagline">The diff says it still does what the original did.</p>
+          <p class="muted">Each broken workflow was made from a working one, so the right answer is known. Nodes are
+            matched by id, so renaming a node back and updating every reference both count. Whitespace inside
+            expressions and node positions don't count.</p>
+        </div>
+      </div>
+      <ul class="outcome-defs" aria-label="Outcomes">
+        <li><span class="dot correct" aria-hidden="true"></span><span><strong>Correct</strong>: valid, and it does the same as the original.</span></li>
+        <li><span class="dot cosmetic_only" aria-hidden="true"></span><span><strong>Cosmetic only</strong>: some text was rewritten, but it runs the same.</span></li>
+        <li><span class="dot changed_behaviour" aria-hidden="true"></span><span><strong>Behaviour changed</strong>: the linter is happy, but the workflow now does something else.</span></li>
+        <li><span class="dot still_broken" aria-hidden="true"></span><span><strong>Still broken</strong>: lint errors are left.</span></li>
+      </ul>
+
+      <div id="overview-results" class="stack"><p class="loading">Loading the results…</p></div>
+      <div id="overview-picks" class="stack"></div>
+      <div id="overview-cost" class="stack"></div>
+    </section>
+
+    <!-- ============================================================ scoreboard -->
+    <section id="view-board" class="view" aria-labelledby="board-title" hidden>
+      <h1 id="board-title" tabindex="-1">Scoreboard</h1>
+      <p class="lead">Every case, every version, every run. Each mark is one run. Select a cell to replay it.</p>
+      <div id="board" class="stack"><p class="loading">Loading…</p></div>
+    </section>
+
+    <!-- ============================================================ case replay -->
+    <section id="view-case" class="view" aria-label="Replay" hidden>
+      <div id="case" class="stack"><p class="loading">Loading…</p></div>
+    </section>
+
+    <!-- ============================================================ check a repair -->
+    <section id="view-check" class="view" aria-labelledby="check-title" hidden>
+      <h1 id="check-title" tabindex="-1">Check a repair</h1>
+      <p class="lead">Paste a workflow as it was before it broke, and the repaired version. Both referees run here,
+        in your browser: n8n-lint on the repair, and the diff against the original.</p>
+      <p class="privacy">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5zm0 2.2 6 2.3V11c0 3.9-2.5 7.4-6 8.8-3.5-1.4-6-4.9-6-8.8V6.5z"/></svg>
+        Nothing is uploaded. The checks are plain JavaScript running on this page.
+      </p>
+
+      <div class="example-bar">
+        <label class="field">Load an example
+          <select id="example-select" disabled><option value="">Loading examples…</option></select>
+        </label>
+        <button class="btn" type="button" id="example-load" disabled>Load and check</button>
+      </div>
+      <div id="example-info" class="example-info" aria-live="polite"></div>
+
+      <div class="check-grid">
+        <div>
+          <label class="big" for="check-original">Original workflow</label>
+          <p class="hint" id="check-original-hint">The working version, before it broke. The diff treats it as the right answer.</p>
+          <textarea id="check-original" class="json" spellcheck="false" autocomplete="off" aria-describedby="check-original-hint" placeholder='{"name": "…", "nodes": [ … ], "connections": { … }}'></textarea>
+          <div class="file-row"><label for="file-original">Or open a file:</label> <input type="file" id="file-original" accept=".json,application/json"></div>
+        </div>
+        <div>
+          <label class="big" for="check-repaired">Repaired workflow</label>
+          <p class="hint" id="check-repaired-hint">What the repair produced. n8n-lint checks this one.</p>
+          <textarea id="check-repaired" class="json" spellcheck="false" autocomplete="off" aria-describedby="check-repaired-hint" placeholder='{"name": "…", "nodes": [ … ], "connections": { … }}'></textarea>
+          <div class="file-row"><label for="file-repaired">Or open a file:</label> <input type="file" id="file-repaired" accept=".json,application/json"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="check-run">Check</button>
+        <button class="btn" type="button" id="check-clear">Clear</button>
+      </div>
+      <div id="check-out" class="check-out" aria-live="polite"></div>
+    </section>
+
+    <!-- ============================================================ method -->
+    <section id="view-method" class="view" aria-labelledby="method-title" hidden>
+      <h1 id="method-title" tabindex="-1">Method</h1>
+
+      <div class="prose">
+        <h2>The model</h2>
+        <p id="method-model">Qwen 122B on a self-hosted vLLM server.</p>
+        <p>The server has no tool-call parser. So the model answers with JSON held to a schema,
+          <code>{"tool": …, "arguments": {…}}</code>, and the agent runs the tool itself. Temperature is 0.2.
+          A repair gets at most 12 model calls; v1 gets one. The "+ thinking" versions let the model think before
+          each answer, with four times the reply budget.</p>
+      </div>
+
+      <div class="prose">
+        <h2>The two referees</h2>
+        <p><strong>n8n-lint</strong> checks the repaired workflow on its own. Any error left means
+          <em>still broken</em>.</p>
+        <p><strong>The diff</strong> compares the repair with the original workflow, the one each case was broken from:</p>
+        <ul>
+          <li>Nodes are matched by id, so a renamed node is still the same node. References are compared by the node
+            they point at, not by its name.</li>
+          <li>A node whose id changed, but whose name and type match, counts as the same node. That is reported as
+            <em>cosmetic only</em>.</li>
+          <li>Whitespace inside expressions and node positions are ignored.</li>
+          <li>Rewrites that only change escapes inside an expression (for example an emoji written as
+            <code>🔥</code> inside a JavaScript string), and edits to sticky notes, count as
+            <em>cosmetic only</em>.</li>
+          <li>Any other difference counts as a behaviour change, even reformatting code. Those cases were checked by
+            hand.</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        <h2>The test sets</h2>
+        <p>Each case is a real workflow with one realistic break, or two in the "two breaks" kind. Each held-out set was
+          generated after the versions before it were frozen, so those versions never saw it. The note for each set
+          says which version, if any, was then built while looking at it.</p>
+      </div>
+      <div id="method-sets"></div>
+
+      <div class="prose">
+        <h2>The versions</h2>
+        <p>Each version fixes what the traces showed in the one before.</p>
+      </div>
+      <div id="method-versions" class="versions-list"></div>
+
+      <div class="prose">
+        <h2>Private workflows</h2>
+        <p id="method-private">Some workflows aren't public yet. For those, the replay shows node names, field paths,
+          tool names, timings, token counts and outcomes. It hides what the nodes contain, any text the model wrote
+          (edits, summaries, replies that weren't valid JSON), the expressions quoted in lint errors, and the values in
+          the change list. The export stops if any longer piece of private text is left.</p>
+      </div>
+
+      <div class="prose">
+        <h2>How the numbers are counted</h2>
+        <ul>
+          <li>Every run is judged again with the current referee when the data is exported. So a count here can
+            differ from an older one.</li>
+          <li>Tokens are the model server's own counts, per model call.</li>
+          <li>Times are wall-clock, and include waiting for the shared model server. The first call of a batch can
+            include the server warming up.</li>
+          <li><em>Failed tool calls</em> are calls a tool refused or couldn't run, including a <code>submit</code> the
+            linter refused. A <em>repeat</em> is an identical failed call sent again; from v3 on the agent refuses it
+            without running it.</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        <h2>The browser referee</h2>
+        <p>The <a href="#check">Check a repair</a> page runs <a href="referee.js">referee.js</a>, a JavaScript port of
+          the Python referee, with <a href="lib/lint.mjs">the same linter</a>. A test, <code>tools/parity.mjs</code>,
+          runs both on recorded repairs and requires identical verdicts and change lists.</p>
+      </div>
+
+      <div class="prose">
+        <h2>Tracing with Sentry</h2>
+        <p>Every repair is one Sentry trace: an <code>invoke_agent</code> span for the run, a <code>gen_ai.chat</code>
+          span for each model call, and an <code>execute_tool</code> span for each tool call. A refused call is a failed
+          span. Each run also carries <code>repair.*</code> attributes (version, case, outcome, lint errors left), so
+          Explore can group runs by version and outcome. These screenshots are from the runs in the DEV post.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <a href="img/agents-overview.jpg"><img src="img/agents-overview.jpg" width="1568" height="770" loading="lazy" alt="Sentry AI Agents overview: model calls, tool calls and tokens for the recorded repairs"></a>
+          <figcaption>AI Agents overview: every repair is a trace with its model calls, tool calls and tokens.</figcaption>
+        </figure>
+        <figure>
+          <a href="img/v2-loop-trace.jpg"><img src="img/v2-loop-trace.jpg" width="1568" height="770" loading="lazy" alt="Sentry trace waterfall for a v2 run where replace_text fails again and again"></a>
+          <figcaption>v2: every second span is a failed <code>replace_text</code>, with JSON syntax copied into its input.</figcaption>
+        </figure>
+        <figure>
+          <a href="img/v2-loop-conversation.jpg"><img src="img/v2-loop-conversation.jpg" width="1568" height="770" loading="lazy" alt="Sentry Conversations view showing the same tool result many times in a row"></a>
+          <figcaption>Conversations view: the same failed call and the same tool result, over and over.</figcaption>
+        </figure>
+        <figure>
+          <a href="img/v3-token-spike.jpg"><img src="img/v3-token-spike.jpg" width="1568" height="770" loading="lazy" alt="Sentry Agent Activity showing input tokens growing call after call for a v3 run"></a>
+          <figcaption>v3: a one-word typo in a long Code node. The model rewrote the whole field, and every call re-sent the growing history.</figcaption>
+        </figure>
+        <figure>
+          <a href="img/v4-heldout-self-loop.jpg"><img src="img/v4-heldout-self-loop.jpg" width="1568" height="770" loading="lazy" alt="Sentry trace where v4 renames a node so that it connects to itself"></a>
+          <figcaption>v4 on a held-out case: it renamed a node to the missing target's name. Lint-clean, but the node now feeds itself.</figcaption>
+        </figure>
+        <figure>
+          <a href="img/outcomes-by-version.jpg"><img src="img/outcomes-by-version.jpg" width="1568" height="770" loading="lazy" alt="Sentry Explore chart of repair outcomes grouped by version"></a>
+          <figcaption>Explore: <code>repair.outcome</code> grouped by <code>repair.version</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Recorded runs, replayed in your browser. Data: <a href="data/index.json">data/index.json</a>.</p>
+    <p><a href="https://github.com/JayPokale/n8n-workflow-repair-agent">Code on GitHub</a> ·
+      <a href="https://dev.to/jaypokale/72-of-72-on-my-tests-71-of-90-on-new-ones-tracing-an-n8n-repair-agent-with-sentry-2jhm">DEV post</a></p>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap"><p class="error-box">This page needs JavaScript to show the recorded runs. The raw data is in
+    <a href="data/index.json">data/index.json</a>.</p></div>
+</noscript>
+</body>
+</html>

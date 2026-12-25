@@ -4,11 +4,18 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
-from cases import cases
+from cases import all_cases
 from referee import judge
 
-rows = [json.loads(line) for p in sys.argv[1:] for line in open(p)]
-originals = {c["id"]: c["original"] for c in cases() + cases(heldout=True)}
+
+def jsonl_open(p):
+    """Plain or gzipped JSONL (the published results are .jsonl.gz)."""
+    import gzip
+    return gzip.open(p, "rt") if str(p).endswith(".gz") else open(p)
+
+
+rows = [json.loads(line) for p in sys.argv[1:] for line in jsonl_open(p)]
+originals = {c["id"]: c["original"] for c in all_cases()}
 for r in rows:  # judge again with the current referee
     if "fixed" in r:
         r["outcome"], r["lint_errors_after"], r["changes"] = judge(originals[r["case"]], r["fixed"])

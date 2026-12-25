@@ -18,12 +18,13 @@ import sentry_sdk
 import sentry_sdk.ai
 from openai import OpenAI
 
-from cases import errors
+from cases import NODE_REF, errors
 from referee import judge
 
 # Any OpenAI-compatible chat endpoint that supports response_format json_schema (vLLM, llama.cpp, OpenAI, ...).
 MODEL = os.environ["MODEL_NAME"]
-client = OpenAI(base_url=os.environ["MODEL_BASE_URL"], api_key=os.environ.get("MODEL_API_KEY", "none"), timeout=600)
+client = OpenAI(base_url=os.environ["MODEL_BASE_URL"], api_key=os.environ.get("MODEL_API_KEY", "none"), timeout=600,
+                max_retries=5)
 NO_THINK = {"chat_template_kwargs": {"enable_thinking": False}}  # Qwen chat template: answer without a thinking block
 
 
@@ -32,15 +33,29 @@ def findings_text(wf):
     return "\n".join(f"- [{f.code}] {f.node}: {f.message}" for f in errs) or "No errors."
 
 
+THINK = {"chat_template_kwargs": {"enable_thinking": True}}    # "...t" versions: let the model think first
+
+
 def chat(messages, schema, max_tokens, usage):
+    think = usage.get("think", False)
+    t0 = time.time()
     r = client.chat.completions.create(
-        model=MODEL, messages=messages, max_tokens=max_tokens, temperature=0.2,
+        model=MODEL, messages=messages, max_tokens=max_tokens * (4 if think else 1), temperature=0.2,
         response_format={"type": "json_schema", "json_schema": {"name": "reply", "schema": schema}},
-        extra_body=NO_THINK)
+        extra_body=THINK if think else NO_THINK)
     usage["in"] += r.usage.prompt_tokens
     usage["out"] += r.usage.completion_tokens
     usage["calls"] += 1
+    usage.setdefault("per_call", []).append({"in": r.usage.prompt_tokens, "out": r.usage.completion_tokens,
+                                             "ms": round((time.time() - t0) * 1000)})
     return r.choices[0].message.content, r.choices[0].finish_reason
+
+
+def step_log(usage, tool, args, ok, result, repeat=False):
+    """One replayable step: what the model asked for, what the tool answered, and what the call cost."""
+    pc = usage["per_call"][-1]
+    return {"tool": tool, "args": args, "ok": ok, "repeat": repeat, "result": (result or "")[:1500],
+            "in": pc["in"], "out_tok": pc["out"], "ms": pc["ms"]}
 
 
 def tool_span(name, args):
@@ -61,15 +76,18 @@ def run_v1(case, usage, log):
             {"role": "user", "content": f"My n8n workflow is broken. The checker says:\n{findings_text(case['broken'])}\n\n"
                                         f"Workflow JSON:\n{json.dumps(case['broken'], indent=2)}"}]
     content, finish = chat(msgs, V1_SCHEMA, 32000, usage)
-    log.append({"finish": finish, "chars": len(content or "")})
     with tool_span("apply_workflow", {"chars": len(content or "")}) as s:
         try:
             wf = json.loads(content)["workflow"]
-            s.set_attribute("gen_ai.tool.output", f"{len(wf.get('nodes', []))} nodes")
+            out = f"{len(wf.get('nodes', []))} nodes, {len(content):,} characters of JSON"
+            s.set_attribute("gen_ai.tool.output", out)
+            log.append({**step_log(usage, "apply_workflow", {"chars": len(content or "")}, True, out), "finish": finish})
             return wf
         except Exception as e:  # truncated or invalid JSON
             s.status = "error"
             s.set_attribute("gen_ai.tool.output", f"invalid JSON: {e}"[:500])
+            log.append({**step_log(usage, "apply_workflow", {"chars": len(content or "")}, False,
+                                   f"invalid JSON ({finish}): {e}"), "finish": finish})
             return case["broken"]
 
 
@@ -163,7 +181,7 @@ def run_v2(case, usage, log, max_steps=12):
             s.set_attribute("gen_ai.tool.output", out[:4000])
             if not ok:
                 s.status = "error"
-        log.append({"tool": tool, "ok": ok})
+        log.append(step_log(usage, tool, args, ok, out))
         msgs.append({"role": "user", "content": f"Tool result:\n{out}"})
         if done:
             break
@@ -252,7 +270,7 @@ def run_v3(case, usage, log, max_steps=12):
             if not ok:
                 s.status = "error"
                 failed.setdefault(key, out)
-        log.append({"tool": tool, "ok": ok, "repeat": repeat})
+        log.append(step_log(usage, tool, args, ok, out, repeat))
         msgs.append({"role": "user", "content": f"Tool result:\n{out}"})
         if done:
             break
@@ -337,17 +355,327 @@ def run_v4(case, usage, log, max_steps=12):
             if not ok:
                 s.status = "error"
                 failed.setdefault(key, out)
-        log.append({"tool": tool, "ok": ok, "repeat": repeat})
+        log.append(step_log(usage, tool, args, ok, out, repeat))
         msgs.append({"role": "user", "content": f"Tool result:\n{out}"})
         if done:
             break
     return wf
 
 
+# ---------------------------------------------------------------- v5: see and fix connections, guarded submit
+# Fixes for what the held-out traces showed for v4: no tool could see or edit connections (17 of 27 connection
+# breaks fixed); a renamed node with no expression pointing at it left only "Connects to 'Memory', which doesn't
+# exist", with nothing pointing at "Memory v2"; and one fix renamed a node to the missing target's name, so the
+# node fed its own output back into itself (lint-clean). v5 was frozen before held-out set 2 was generated.
+
+V5_TOOLS = V4_TOOLS.replace(
+    '- submit {"summary": str}                  -> finish; refused while errors remain',
+    '''- list_connections {"node": str}           -> every connection touching one node ({} for all); missing names marked
+- fix_connection {"from": str, "old_target": str, "new_target": str}
+      point one node's connections at another existing node
+- rename_source {"old": str, "new": str}
+      move the connections filed under a missing node name to an existing node
+- submit {"summary": str}                  -> finish; refused while errors remain, or if the repair deleted a node,
+                                              changed a node's type or made a node connect to itself''')
+V5_SYSTEM = V2_SYSTEM.replace(V2_TOOLS, V5_TOOLS)
+V5_SCHEMA = copy.deepcopy(V4_SCHEMA)
+V5_SCHEMA["properties"]["tool"]["enum"][-1:-1] = ["list_connections", "fix_connection", "rename_source"]
+QUOTED = re.compile(r'"((?:\\.|[^"\\])*)"')
+
+
+def closest(name, names):
+    """Existing node names that a missing name was probably meant to be."""
+    import difflib
+    others = [n for n in names if n != name]
+    same_case = [n for n in others if n.lower() == name.lower()]
+    return same_case or difflib.get_close_matches(name, others, n=2, cutoff=0.6)
+
+
+def findings_text5(wf):
+    """Lint errors, each missing name followed by the closest existing node names."""
+    names = [n["name"] for n in wf["nodes"]]
+    lines = []
+    for f in errors(wf):
+        line, missing = f"- [{f.code}] {f.node}: {f.message}", None
+        if f.code == "missing-node-ref" or (f.code == "dangling-connection" and f.message.startswith("Connects to")):
+            m = QUOTED.search(f.message)
+            missing = m and m.group(1)
+        elif f.code == "dangling-connection":
+            missing = f.node
+        near = closest(missing, names) if missing else []
+        if near:
+            line += f"  (closest existing node: {', '.join(json.dumps(n, ensure_ascii=False) for n in near)})"
+        lines.append(line)
+    return "\n".join(lines) or "No errors."
+
+
+def each_connection(wf):
+    for src, by_type in (wf.get("connections") or {}).items():
+        for t, outs in (by_type or {}).items():
+            for oi, branch in enumerate(outs or []):
+                for c in branch or []:
+                    yield src, t, oi, c
+
+
+def guard_problems(start, wf):
+    """Checks that need no answer key: lint errors, deleted nodes, changed node types, new self-loops."""
+    problems = [f"- lint: {line[2:]}" for line in findings_text5(wf).splitlines() if line.startswith("- ")]
+    after = {n.get("id"): n for n in wf["nodes"]}
+    for n in start["nodes"]:
+        m = after.get(n.get("id"))
+        if m is None:
+            problems.append(f"- node {n['name']!r} was deleted")
+        elif m.get("type") != n.get("type"):
+            problems.append(f"- node {m['name']!r} changed type from {n.get('type')} to {m.get('type')}")
+    loops_before = {src for src, _, _, c in each_connection(start) if c.get("node") == src}
+    for src, _, _, c in each_connection(wf):
+        if c.get("node") == src and src not in loops_before:
+            problems.append(f"- node {src!r} now connects to itself (this happens when a node is renamed to a missing "
+                            "target's name; point the connection at the intended node instead)")
+    return problems
+
+
+def run_tool5(wf, tool, a, start):
+    names = {n["name"] for n in wf["nodes"]}
+    if tool == "lint":
+        return findings_text5(wf), True, False
+    if tool == "list_connections":
+        node = a.get("node")
+        rows = [f"{src} -> {c.get('node')} [{t} {oi}]" + "".join(
+                    [" (source missing)" if src not in names else "", " (target missing)" if c.get("node") not in names else ""])
+                for src, t, oi, c in each_connection(wf) if not node or node in (src, c.get("node"))]
+        return "\n".join(rows) or "No connections.", True, False
+    if tool == "fix_connection":
+        src, old, new = a.get("from"), a.get("old_target"), a.get("new_target")
+        if new not in names:
+            return f"new_target {new!r} is not an existing node.", False, False
+        hits = [c for s, _, _, c in each_connection(wf) if s == src and c.get("node") == old]
+        if not hits:
+            return f"No connection from {src!r} to {old!r}. Use list_connections.", False, False
+        for c in hits:
+            c["node"] = new
+        return f"Done: {len(hits)} connection(s) now point at {new!r}.", True, False
+    if tool == "rename_source":
+        old, new = a.get("old"), a.get("new")
+        conns = wf.setdefault("connections", {})
+        if old not in conns or old in names or new not in names:
+            return "old must be a missing node name that has connections, new an existing node.", False, False
+        moved = conns.pop(old)
+        target = conns.setdefault(new, {})
+        for t, outs in moved.items():
+            have = target.setdefault(t, [])
+            for i, branch in enumerate(outs or []):
+                while len(have) <= i:
+                    have.append([])
+                have[i].extend(branch or [])
+        return f"Done: the connections under {old!r} now start at {new!r}.", True, False
+    if tool == "submit":
+        problems = guard_problems(start, wf)
+        if problems:
+            return "Refused:\n" + "\n".join(problems), False, False
+        return "Accepted.", True, True
+    return run_tool4(wf, tool, a)
+
+
+def run_v5(case, usage, log, max_steps=12):
+    wf = copy.deepcopy(case["broken"])
+    start = copy.deepcopy(case["broken"])
+    msgs = [{"role": "system", "content": V5_SYSTEM},
+            {"role": "user", "content": f"This n8n workflow is broken. The checker says:\n{findings_text5(wf)}"}]
+    failed = {}
+    for _ in range(max_steps):
+        shorten_history(msgs)
+        content, _ = chat(msgs, V5_SCHEMA, 2000, usage)
+        msgs.append({"role": "assistant", "content": content})
+        try:
+            step = json.loads(content)
+            tool, args = step["tool"], step.get("arguments") or {}
+        except Exception:
+            tool, args = "invalid", {"raw": (content or "")[:200]}
+        key = json.dumps([tool, args], sort_keys=True)
+        repeat = key in failed
+        with tool_span(tool, args) as s:
+            if repeat:
+                out, ok, done = (f"You already made this exact call and it failed with: {failed[key][:300]}\n"
+                                 "Do something different."), False, False
+            elif tool == "invalid":
+                out, ok, done = "Reply with valid JSON.", False, False
+            else:
+                out, ok, done = run_tool5(wf, tool, args, start)
+            s.set_attribute("gen_ai.tool.output", out[:4000])
+            s.set_attribute("repair.repeated_call", repeat)
+            if not ok:
+                s.status = "error"
+                failed.setdefault(key, out)
+        log.append(step_log(usage, tool, args, ok, out, repeat))
+        msgs.append({"role": "user", "content": f"Tool result:\n{out}"})
+        if done:
+            break
+    return wf
+
+
+# ---------------------------------------------------------------- v6: errors that name the fix, fail safe
+# Fixes for what the held-out set 2 traces showed for v5: with connection tools available, it repaired a renamed node
+# by rewiring every connection one at a time instead of one rename_node call, and ran out of its 12 steps (two breaks
+# at once: 14 of 27); it hunted for a broken expression with get_field after get_field although the lint message names
+# the node; and a run that ended without an accepted submit could still hand back a half-rewired workflow.
+# v6 adds the exact fix to each lint error (a rename back, a connection retarget or the field path), and returns the
+# original input unchanged when its own submit never accepted the repair. v6 was frozen before held-out set 3 existed.
+
+V6_SYSTEM = V5_SYSTEM + ("\nEach error may end with a suggested fix. Prefer it: one rename_node with update_references "
+                         "fixes every reference to a renamed node at once.")
+
+
+def referenced_names(wf):
+    """Node names used anywhere: in expressions and as connection sources or targets."""
+    from cases import walk
+    used = set()
+    for n in wf["nodes"]:
+        for _, s in walk(n.get("parameters", {})):
+            used.update(m.group(2) for m in NODE_REF.finditer(s))
+    for src, _, _, c in each_connection(wf):
+        used.update((src, c.get("node")))
+    return used
+
+
+def broken_field(wf, node_name):
+    from cases import walk
+    from n8n_lint import expression_problem
+    node = next((n for n in wf["nodes"] if n["name"] == node_name), None)
+    for p, s in walk((node or {}).get("parameters", {})):
+        if s.startswith("=") and expression_problem(s):
+            return path_str(p)
+    return None
+
+
+def findings_text6(wf):
+    names = [n["name"] for n in wf["nodes"]]
+    used = referenced_names(wf)
+    lines = []
+    for f in errors(wf):
+        line, fix = f"- [{f.code}] {f.node}: {f.message}", None
+        if f.code == "broken-expression":
+            field = broken_field(wf, f.node)
+            if field:
+                fix = f'edit_field {{"node": {json.dumps(f.node)}, "path": {json.dumps(field)}, ...}}'
+        else:
+            missing = None
+            if f.code == "missing-node-ref" or (f.code == "dangling-connection" and f.message.startswith("Connects to")):
+                m = QUOTED.search(f.message)
+                missing = m and m.group(1)
+            elif f.code == "dangling-connection":
+                missing = f.node
+            near = closest(missing, names) if missing else []
+            if near:
+                cand = near[0]
+                if cand not in used:      # the existing node is referenced nowhere: it was renamed
+                    fix = (f'looks renamed: rename_node {{"name": {json.dumps(cand)}, "new_name": {json.dumps(missing)}, '
+                           f'"update_references": true}} fixes every reference at once')
+                elif f.code == "dangling-connection" and f.message.startswith("Connects to"):
+                    fix = f'fix_connection {{"from": {json.dumps(f.node)}, "old_target": {json.dumps(missing)}, "new_target": {json.dumps(cand)}}}'
+                elif f.code == "dangling-connection":
+                    fix = f'rename_source {{"old": {json.dumps(missing)}, "new": {json.dumps(cand)}}}'
+                else:
+                    fix = f'closest existing node: {json.dumps(cand)} (edit the reference in {json.dumps(f.node)})'
+        lines.append(line + (f"\n    suggested fix: {fix}" if fix else ""))
+    return "\n".join(lines) or "No errors."
+
+
+def run_tool6(wf, tool, a, start):
+    if tool == "lint":
+        return findings_text6(wf), True, False
+    return run_tool5(wf, tool, a, start)
+
+
+def run_v6(case, usage, log, max_steps=12):
+    wf = copy.deepcopy(case["broken"])
+    start = copy.deepcopy(case["broken"])
+    msgs = [{"role": "system", "content": V6_SYSTEM},
+            {"role": "user", "content": f"This n8n workflow is broken. The checker says:\n{findings_text6(wf)}"}]
+    failed, accepted = {}, False
+    for _ in range(max_steps):
+        shorten_history(msgs)
+        content, _ = chat(msgs, V5_SCHEMA, 2000, usage)
+        msgs.append({"role": "assistant", "content": content})
+        try:
+            step = json.loads(content)
+            tool, args = step["tool"], step.get("arguments") or {}
+        except Exception:
+            tool, args = "invalid", {"raw": (content or "")[:200]}
+        key = json.dumps([tool, args], sort_keys=True)
+        repeat = key in failed
+        with tool_span(tool, args) as s:
+            if repeat:
+                out, ok, done = (f"You already made this exact call and it failed with: {failed[key][:300]}\n"
+                                 "Do something different."), False, False
+            elif tool == "invalid":
+                out, ok, done = "Reply with valid JSON.", False, False
+            else:
+                out, ok, done = run_tool6(wf, tool, args, start)
+            s.set_attribute("gen_ai.tool.output", out[:4000])
+            s.set_attribute("repair.repeated_call", repeat)
+            if not ok:
+                s.status = "error"
+                failed.setdefault(key, out)
+        log.append(step_log(usage, tool, args, ok, out, repeat))
+        msgs.append({"role": "user", "content": f"Tool result:\n{out}"})
+        if done:
+            accepted = True
+            break
+    if not accepted:            # fail safe: never hand back a repair the guard did not accept
+        log.append({"tool": "give_up", "args": {}, "ok": False, "repeat": False,
+                    "result": "No accepted submit within 12 steps: returning the workflow unchanged.",
+                    "in": 0, "out_tok": 0, "ms": 0})
+        return start
+    return wf
+
+
+# ---------------------------------------------------------------- silent changes become Sentry issues
+
+def change_kinds(changes):
+    """Group a referee diff into kinds, so Sentry Issues collects one issue per kind of silent change."""
+    kinds = set()
+    for c in changes:
+        if c.startswith("connections"):
+            kinds.add("connections changed")
+        elif re.search(r"\.type: ", c):
+            kinds.add("node type changed")
+        elif re.search(r"\.model\b", c):
+            kinds.add("AI model changed")
+        elif re.search(r"\.(jsCode|pythonCode|functionCode)\b", c):
+            kinds.add("code changed")
+        elif c.endswith(": added") or c.endswith(": removed"):
+            kinds.add("fields added or removed")
+        elif c != "node id changed":
+            kinds.add("parameter changed")
+    return sorted(kinds)
+
+
+def report_issue(outcome, changes, version, case):
+    scope = sentry_sdk.get_current_scope()
+    scope.set_tag("repair.version", version)
+    scope.set_tag("repair.case", case["id"])
+    scope.set_tag("repair.break", case["kind"])
+    if outcome == "changed_behaviour":
+        for kind in change_kinds(changes) or ["unknown"]:
+            scope.fingerprint = ["silent-change", kind]
+            scope.set_context("referee", {"outcome": outcome, "changes": changes[:20]})
+            sentry_sdk.capture_message(f"Lint-clean repair changed the workflow: {kind}", level="warning")
+    elif outcome == "still_broken":
+        scope.fingerprint = ["still-broken", version]
+        scope.set_context("referee", {"outcome": outcome, "changes": changes[:20]})
+        sentry_sdk.capture_message(f"Repair gave up with lint errors left ({version})", level="error")
+
+
 # ---------------------------------------------------------------- one traced run
 
+VERSIONS = {"v1": run_v1, "v2": run_v2, "v3": run_v3, "v4": run_v4, "v5": run_v5, "v6": run_v6}
+
+
 def run(case, version, run_no):
-    usage, log = {"in": 0, "out": 0, "calls": 0}, []
+    """version: v1..v5, or v1t..v5t for the same agent with the model's thinking turned on."""
+    think = version.endswith("t")
+    usage, log = {"in": 0, "out": 0, "calls": 0, "think": think}, []
     conv = f"{version}:{case['id']}:{run_no}:{uuid.uuid4().hex[:6]}"
     t0 = time.time()
     with sentry_sdk.isolation_scope():
@@ -357,8 +685,9 @@ def run(case, version, run_no):
                 "sentry.op": "gen_ai.invoke_agent", "gen_ai.operation.name": "invoke_agent",
                 "gen_ai.agent.name": f"n8n-repair-{version}", "gen_ai.request.model": MODEL,
                 "repair.version": version, "repair.case": case["id"], "repair.break": case["kind"],
+                "repair.set": case.get("set", "tuned"), "repair.thinking": think,
                 "repair.run": run_no, "repair.lint_errors_before": len(errors(case["broken"]))}) as root:
-            fixed = {"v1": run_v1, "v2": run_v2, "v3": run_v3, "v4": run_v4}[version](case, usage, log)
+            fixed = VERSIONS[version.rstrip("t")](case, usage, log)
             outcome, left, changes = judge(case["original"], fixed)
             tool_errors = sum(1 for x in log if x.get("ok") is False)
             repeats = sum(1 for x in log if x.get("repeat"))
@@ -367,7 +696,11 @@ def run(case, version, run_no):
                                  "repair.input_tokens": usage["in"], "repair.output_tokens": usage["out"]})
             if outcome not in ("correct", "cosmetic_only"):
                 root.status = "error"
-    return {"version": version, "case": case["id"], "kind": case["kind"], "run": run_no, "outcome": outcome,
+            report_issue(outcome, changes, version, case)
+            trace_id = root.trace_id
+    return {"version": version, "case": case["id"], "kind": case["kind"], "set": case.get("set", "tuned"),
+            "run": run_no, "outcome": outcome, "thinking": think,
             "lint_errors_after": left, "changes": changes, "tokens_in": usage["in"], "tokens_out": usage["out"],
             "calls": usage["calls"], "tool_errors": tool_errors, "seconds": round(time.time() - t0, 1),
-            "repeats": repeats, "log": log, "conversation": conv, "fixed": fixed}
+            "repeats": repeats, "log": log, "per_call": usage.get("per_call", []), "conversation": conv,
+            "trace_id": trace_id, "fixed": fixed}

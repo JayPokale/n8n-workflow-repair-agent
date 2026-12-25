@@ -1,0 +1,6 @@
+v5 frozen 2026-12-25 02:09:34 IST before held-out set 2 was run
+9307c0c64084abe06e0cb66ac15234501612ec779d5c5af47a1b18cd6935b66f  agent.py
+post-freeze edit 2026-12-25 02:24 IST: OpenAI client max_retries 2 -> 5 after connection errors during recording 2; prompts, tools and agent logic unchanged.
+31d1b44bae500d7faa6825d85ae90e6f040f89a74a0986594145f5606d763871  agent.py
+v6 frozen 2026-12-25 02:51:37 IST before held-out set 3 existed
+34fe867c8084ec64c9ec7d31e86b708080069e479a09bfece35c058cc65ce7a9  agent.py

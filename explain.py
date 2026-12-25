@@ -3,11 +3,18 @@ import difflib
 import json
 import sys
 
-from cases import cases, walk
+from cases import all_cases, walk
 
-orig = {c["id"]: c["original"] for c in cases() + cases(heldout=True)}
+
+def jsonl_open(p):
+    """Plain or gzipped JSONL (the published results are .jsonl.gz)."""
+    import gzip
+    return gzip.open(p, "rt") if str(p).endswith(".gz") else open(p)
+
+
+orig = {c["id"]: c["original"] for c in all_cases()}
 seen = set()
-for line in open(sys.argv[1]):
+for line in jsonl_open(sys.argv[1]):
     r = json.loads(line)
     if r["outcome"] in ("correct", "still_broken"):
         continue

@@ -1,0 +1,27 @@
+[
+ {
+  "title": "Pasted into a chatbot: lint-clean, but the AI model changed",
+  "file": "examples/v1-lead-qualifier-typo.json",
+  "expected": "changed_behaviour"
+ },
+ {
+  "title": "Pasted into a chatbot: emoji rewritten as escape codes",
+  "file": "examples/v1-lead-qualifier-expr.json",
+  "expected": "cosmetic_only"
+ },
+ {
+  "title": "Field rewrite: the end of a Code node was cut off",
+  "file": "examples/v3-inbox-triage-typo.json",
+  "expected": "changed_behaviour"
+ },
+ {
+  "title": "Small tools: a clean fix",
+  "file": "examples/v4-lead-qualifier-rename.json",
+  "expected": "correct"
+ },
+ {
+  "title": "Small tools: gave up with an error left",
+  "file": "examples/v2-booking-agent-expr.json",
+  "expected": "still_broken"
+ }
+]

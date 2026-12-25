@@ -1,0 +1,2 @@
+# Parity files (tools/make_parity.py) hold every original workflow in full, private ones included.
+*.jsonl
